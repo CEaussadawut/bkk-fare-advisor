@@ -83,4 +83,18 @@ describe("StationCombobox", () => {
     fireEvent.click(btn);
     expect(onRequestMapPick).toHaveBeenCalledTimes(1);
   });
+
+  it("finds stations by everyday landmarks and says why (ใกล้ …)", () => {
+    const { input, onChange } = setup();
+    fireEvent.change(input, { target: { value: "ไอคอนสยาม" } });
+    const first = screen.getAllByRole("option")[0];
+    expect(first.querySelector(".sc-option-name")?.textContent).toBe("เจริญนคร");
+    expect(first.textContent).toContain("ใกล้ ไอคอนสยาม");
+    fireEvent.change(input, { target: { value: "เทอร์มินอล 21" } });
+    const opts = screen.getAllByRole("option");
+    expect(opts[0].querySelector(".sc-option-name")?.textContent).toBe("อโศก");
+    expect(opts[1].querySelector(".sc-option-name")?.textContent).toBe("สุขุมวิท");
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onChange).toHaveBeenCalledWith("E4");
+  });
 });

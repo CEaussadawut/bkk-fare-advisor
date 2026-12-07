@@ -98,14 +98,84 @@
   r: 8;
   fill: var(--brand-soft);
 }
+/* Crisp white halo so names never clash with the rail lines underneath. */
 .map-label {
   fill: var(--text-primary);
   paint-order: stroke;
-  stroke: #fff;
-  stroke-width: 3.5px;
+  stroke: #ffffff;
+  stroke-width: 4px;
   stroke-linejoin: round;
   font-family: var(--font-sans);
   font-weight: 500;
+}
+.map-station.is-end .map-label,
+.map-station.is-transfer .map-label {
+  font-weight: 700;
+}
+
+/* ---- Your transfer stations ------------------------------------------- */
+.map-transfer-halo {
+  fill: none;
+  stroke: var(--warn-text);
+  stroke-width: 3.5;
+  opacity: 0.85;
+}
+.map-transfer-pulse {
+  fill: none;
+  stroke: var(--warn-border);
+  stroke-width: 6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-ring-pulse 1.8s ease-out infinite;
+}
+@keyframes map-ring-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.map-walk-badge rect {
+  fill: var(--warn-bg);
+  stroke: var(--warn-text);
+  stroke-width: 2;
+}
+.map-walk-badge text {
+  fill: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* ---- "ซูมดูเส้นทางของฉัน" ------------------------------------------------- */
+.map-focus-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--brand-primary);
+  background: var(--brand-primary);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+.map-focus-btn:hover {
+  background: var(--brand-primary-hover);
+}
+.map-focus-btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .map-route-flow {
@@ -117,8 +187,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-route-flow {
+  .map-route-flow,
+  .map-transfer-pulse {
     animation: none;
+  }
+  .map-transfer-pulse {
+    opacity: 0.5;
   }
 }
 
@@ -339,6 +413,14 @@
 .sc-option-name {
   font-weight: 600;
 }
+.sc-landmark {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.05rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
 .sc-empty {
   padding: 0.6rem;
   color: var(--text-muted);
@@ -347,6 +429,7 @@
 @media (pointer: coarse) {
   .map-tool-btn,
   .map-chip-btn,
+  .map-focus-btn,
   .map-card-close {
     min-height: 44px;
     min-width: 44px;

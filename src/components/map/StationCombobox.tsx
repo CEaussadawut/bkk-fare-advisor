@@ -1,14 +1,38 @@
 import { useId, useMemo, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent } from "react";
 import type { LineId, StationComboboxProps, StationInfo } from "../../contracts/types";
-import { friendlyLineNames, lineColor, popularStations, searchStations } from "../../map";
+import {
+  friendlyLineNames,
+  landmarkHint,
+  lineColor,
+  popularStations,
+  searchStations,
+} from "../../map";
 
 const T = {
-  th: { pickOnMap: "จิ้มบนแผนผัง", noResult: "ไม่พบสถานีที่ค้นหา", popular: "สถานียอดนิยม" },
-  en: { pickOnMap: "Pick on map", noResult: "No stations found", popular: "Popular stations" },
+  th: {
+    pickOnMap: "จิ้มบนแผนผัง",
+    noResult: "ไม่พบสถานีที่ค้นหา",
+    popular: "สถานียอดนิยม",
+    near: "ใกล้",
+  },
+  en: {
+    pickOnMap: "Pick on map",
+    noResult: "No stations found",
+    popular: "Popular stations",
+    near: "Near",
+  },
 } as const;
 
-function LinePills({ station, lines, locale }: { station: StationInfo; lines: StationComboboxProps["lines"]; locale: "th" | "en" }) {
+function LinePills({
+  station,
+  lines,
+  locale,
+}: {
+  station: StationInfo;
+  lines: StationComboboxProps["lines"];
+  locale: "th" | "en";
+}) {
   const seen = new Map<string, LineId>();
   for (const id of station.lines) {
     const name = friendlyLineNames([id], locale)[0];
@@ -17,7 +41,11 @@ function LinePills({ station, lines, locale }: { station: StationInfo; lines: St
   return (
     <span className="map-pills">
       {[...seen.entries()].map(([name, id]) => (
-        <span key={name} className="map-pill" style={{ ["--pill" as string]: lineColor(lines, id) }}>
+        <span
+          key={name}
+          className="map-pill"
+          style={{ ["--pill" as string]: lineColor(lines, id) }}
+        >
           {name}
         </span>
       ))}
@@ -160,28 +188,36 @@ export function StationCombobox({
         className={`sc-list${isEmpty ? " is-chips" : ""}`}
         hidden={!open}
       >
-        {options.map((s, i) => (
-          <li
-            key={s.id}
-            id={optionId(i)}
-            role="option"
-            aria-selected={i === activeIdx}
-            data-station-id={s.id}
-            className={`sc-option${i === activeIdx ? " is-active" : ""}`}
-            onMouseDown={(e) => e.preventDefault()}
-            onMouseEnter={() => setActive(i)}
-            onClick={() => choose(s)}
-          >
-            <span className="sc-option-name">{name(s)}</span>
-            {isEmpty ? null : (
-              <>
-                <span className="map-muted">{other(s)}</span>
-                <LinePills station={s} lines={lines} locale={locale} />
-                <span className="map-code">{s.id}</span>
-              </>
-            )}
-          </li>
-        ))}
+        {options.map((s, i) => {
+          const hint = isEmpty ? null : landmarkHint(s.id, query, locale);
+          return (
+            <li
+              key={s.id}
+              id={optionId(i)}
+              role="option"
+              aria-selected={i === activeIdx}
+              data-station-id={s.id}
+              className={`sc-option${i === activeIdx ? " is-active" : ""}`}
+              onMouseDown={(e) => e.preventDefault()}
+              onMouseEnter={() => setActive(i)}
+              onClick={() => choose(s)}
+            >
+              <span className="sc-option-name">{name(s)}</span>
+              {isEmpty ? null : (
+                <>
+                  {hint ? (
+                    <span className="sc-landmark">
+                      {t.near} {hint}
+                    </span>
+                  ) : null}
+                  <span className="map-muted">{other(s)}</span>
+                  <LinePills station={s} lines={lines} locale={locale} />
+                  <span className="map-code">{s.id}</span>
+                </>
+              )}
+            </li>
+          );
+        })}
         {options.length === 0 ? (
           <li className="sc-empty" role="presentation">
             {t.noResult}
