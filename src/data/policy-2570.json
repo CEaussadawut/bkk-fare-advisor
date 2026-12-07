@@ -1,0 +1,36 @@
+{
+  "version": "2570",
+  "source": "Thairath Money #2975050 / Ministry of Transport",
+  "schemes": {
+    "cap_17_45": {
+      "minThb": 17,
+      "maxPerTripThb": 45,
+      "maxTripDurationMin": 180,
+      "transferWindowMin": 30,
+      "cashbackBusinessDays": 3
+    },
+    "flat_40_day": {
+      "generalPerDayThb": 40,
+      "studentPerDayThb": 30,
+      "coveredColorGroups": ["purple", "red"]
+    }
+  },
+  "concessions": {
+    "senior": { "discountRate": 0.5, "rounding": "ceil" },
+    "student": {
+      "factorByColorGroup": { "green": 0.7, "blue": 0.9 },
+      "rounding": "round"
+    },
+    "child_under_7": { "free": true },
+    "disabled": { "free": true }
+  },
+  "defaultInterchangeWalkSec": 180,
+  "transferPenaltySec": {
+    "fastestTieBreak": 30,
+    "fewestTransfers": 900,
+    "fewestTransfersExit": 1500,
+    "lowestFareCrossOperator": 1200,
+    "lowestFareExit": 300
+  },
+  "closeVerdictMonthlyThb": 50
+}
