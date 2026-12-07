@@ -1,0 +1,4391 @@
+{
+  "meta": {
+    "source": "Trains/datasets (operating lines only)",
+    "lineCount": 11,
+    "colorGroupCount": 8,
+    "stationCount": 194,
+    "edgeCount": 186,
+    "transferCount": 22,
+    "officialInterchangeCount": 17
+  },
+  "lines": [
+    {
+      "id": "SUKHUMVIT",
+      "nameTh": "สายสุขุมวิท",
+      "nameEn": "BTS Sukhumvit Line",
+      "colorName": "light_green",
+      "colorHex": "#6CBE45",
+      "colorGroup": "green",
+      "operator": "BTSC",
+      "owner": "BMA",
+      "mode": "elevated",
+      "avgSpeedKmh": 35.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": false
+    },
+    {
+      "id": "SILOM",
+      "nameTh": "สายสีลม",
+      "nameEn": "BTS Silom Line",
+      "colorName": "dark_green",
+      "colorHex": "#00734B",
+      "colorGroup": "green",
+      "operator": "BTSC",
+      "owner": "BMA",
+      "mode": "elevated",
+      "avgSpeedKmh": 35.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": false
+    },
+    {
+      "id": "GOLD",
+      "nameTh": "สายสีทอง",
+      "nameEn": "Gold Line",
+      "colorName": "gold",
+      "colorHex": "#C1A15A",
+      "colorGroup": "gold",
+      "operator": "BTSC_GOLD",
+      "owner": "BMA",
+      "mode": "apm",
+      "avgSpeedKmh": 25.0,
+      "dwellSec": 25.0,
+      "isPurpleOrRed": false
+    },
+    {
+      "id": "BLUE",
+      "nameTh": "สายเฉลิมรัชมงคล",
+      "nameEn": "MRT Blue Line",
+      "colorName": "blue",
+      "colorHex": "#1E4E9C",
+      "colorGroup": "blue",
+      "operator": "BEM",
+      "owner": "MRTA",
+      "mode": "underground",
+      "avgSpeedKmh": 35.0,
+      "dwellSec": 35.0,
+      "isPurpleOrRed": false
+    },
+    {
+      "id": "PURPLE",
+      "nameTh": "สายฉลองรัชธรรม",
+      "nameEn": "MRT Purple Line",
+      "colorName": "purple",
+      "colorHex": "#7B3F99",
+      "colorGroup": "purple",
+      "operator": "BEM",
+      "owner": "MRTA",
+      "mode": "elevated",
+      "avgSpeedKmh": 35.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": true
+    },
+    {
+      "id": "YELLOW",
+      "nameTh": "สายนัคราพิพัฒน์",
+      "nameEn": "MRT Yellow Line",
+      "colorName": "yellow",
+      "colorHex": "#F5C400",
+      "colorGroup": "yellow",
+      "operator": "EBM",
+      "owner": "MRTA",
+      "mode": "monorail",
+      "avgSpeedKmh": 30.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": false
+    },
+    {
+      "id": "PINK",
+      "nameTh": "สายสีชมพู",
+      "nameEn": "MRT Pink Line",
+      "colorName": "pink",
+      "colorHex": "#E6398A",
+      "colorGroup": "pink",
+      "operator": "NBM",
+      "owner": "MRTA",
+      "mode": "monorail",
+      "avgSpeedKmh": 30.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": false
+    },
+    {
+      "id": "PINK_MT",
+      "nameTh": "สายสีชมพู ส่วนต่อขยายเมืองทองธานี",
+      "nameEn": "Pink Line Muang Thong Spur",
+      "colorName": "pink",
+      "colorHex": "#E6398A",
+      "colorGroup": "pink",
+      "operator": "NBM",
+      "owner": "MRTA",
+      "mode": "monorail",
+      "avgSpeedKmh": 30.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": false
+    },
+    {
+      "id": "DARKRED",
+      "nameTh": "สายธานีรัถยา",
+      "nameEn": "SRT Dark Red Line",
+      "colorName": "dark_red",
+      "colorHex": "#A3132B",
+      "colorGroup": "red",
+      "operator": "SRTET",
+      "owner": "SRT",
+      "mode": "heavy_rail",
+      "avgSpeedKmh": 45.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": true
+    },
+    {
+      "id": "LIGHTRED",
+      "nameTh": "สายนครวิถี",
+      "nameEn": "SRT Light Red Line",
+      "colorName": "light_red",
+      "colorHex": "#E8635A",
+      "colorGroup": "red",
+      "operator": "SRTET",
+      "owner": "SRT",
+      "mode": "heavy_rail",
+      "avgSpeedKmh": 45.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": true
+    },
+    {
+      "id": "ARL",
+      "nameTh": "แอร์พอร์ต เรล ลิงก์",
+      "nameEn": "Airport Rail Link",
+      "colorName": "arl_red",
+      "colorHex": "#D1232A",
+      "colorGroup": "arl",
+      "operator": "AERA1",
+      "owner": "SRT",
+      "mode": "heavy_rail",
+      "avgSpeedKmh": 45.0,
+      "dwellSec": 30.0,
+      "isPurpleOrRed": false
+    }
+  ],
+  "stations": [
+    {
+      "id": "N24",
+      "nameTh": "คูคต",
+      "nameEn": "Khu Khot",
+      "lat": 13.932094,
+      "lon": 100.645615,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 833.0,
+      "mapY": 324.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N23",
+      "nameTh": "แยก คปอ.",
+      "nameEn": "Yaek Kor Por Aor",
+      "lat": 13.924983,
+      "lon": 100.625876,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 803.0,
+      "mapY": 324.9,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N22",
+      "nameTh": "พิพิธภัณฑ์กองทัพอากาศ",
+      "nameEn": "Royal Thai Air Force Museum",
+      "lat": 13.917945,
+      "lon": 100.621715,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 781.9,
+      "mapY": 346.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N21",
+      "nameTh": "โรงพยาบาลภูมิพลอดุลยเดช",
+      "nameEn": "Bhumibol Adulyadej Hospital",
+      "lat": 13.910722,
+      "lon": 100.617423,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 760.9,
+      "mapY": 367.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N20",
+      "nameTh": "สะพานใหม่",
+      "nameEn": "Saphan Mai",
+      "lat": 13.896595,
+      "lon": 100.609132,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 740.1,
+      "mapY": 389.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N19",
+      "nameTh": "สายหยุด",
+      "nameEn": "Sai Yud",
+      "lat": 13.888442,
+      "lon": 100.604292,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 719.3,
+      "mapY": 410.9,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N18",
+      "nameTh": "พหลโยธิน 59",
+      "nameEn": "Phahon Yothin 59",
+      "lat": 13.882454,
+      "lon": 100.600766,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 698.5,
+      "mapY": 432.5,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N17",
+      "nameTh": "วัดพระศรีมหาธาตุ",
+      "nameEn": "Wat Phra Sri Mahathat",
+      "lat": 13.8748,
+      "lon": 100.5946,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 675.9,
+      "mapY": 455.7,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "N16",
+      "nameTh": "กรมทหารราบที่ 11",
+      "nameEn": "11th Infantry Regiment",
+      "lat": 13.867528,
+      "lon": 100.59194,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 675.6,
+      "mapY": 484.9,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N15",
+      "nameTh": "บางบัว",
+      "nameEn": "Bang Bua",
+      "lat": 13.855994,
+      "lon": 100.585171,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 653.9,
+      "mapY": 505.1,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N14",
+      "nameTh": "กรมป่าไม้",
+      "nameEn": "Royal Forest Department",
+      "lat": 13.85026,
+      "lon": 100.581762,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 632.1,
+      "mapY": 525.4,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N13",
+      "nameTh": "มหาวิทยาลัยเกษตรศาสตร์",
+      "nameEn": "Kasetsart University",
+      "lat": 13.8447,
+      "lon": 100.5717,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 609.6,
+      "mapY": 546.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N12",
+      "nameTh": "เสนานิคม",
+      "nameEn": "Sena Nikhom",
+      "lat": 13.836307,
+      "lon": 100.573743,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 609.6,
+      "mapY": 576.6,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N11",
+      "nameTh": "รัชโยธิน",
+      "nameEn": "Ratchayothin",
+      "lat": 13.83065,
+      "lon": 100.5666,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 588.4,
+      "mapY": 597.8,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N10",
+      "nameTh": "พหลโยธิน 24",
+      "nameEn": "Phahon Yothin 24",
+      "lat": 13.82403,
+      "lon": 100.566459,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 588.4,
+      "mapY": 635.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N9",
+      "nameTh": "ห้าแยกลาดพร้าว",
+      "nameEn": "Ha Yaek Lat Phrao",
+      "lat": 13.8166,
+      "lon": 100.5615,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 538.3,
+      "mapY": 635.0,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "N8",
+      "nameTh": "หมอชิต",
+      "nameEn": "Mo Chit",
+      "lat": 13.8026,
+      "lon": 100.5537,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 540.4,
+      "mapY": 690.8,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "N7",
+      "nameTh": "สะพานควาย",
+      "nameEn": "Saphan Khwai",
+      "lat": 13.7938,
+      "lon": 100.5497,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 539.7,
+      "mapY": 724.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N5",
+      "nameTh": "อารีย์",
+      "nameEn": "Ari",
+      "lat": 13.7797,
+      "lon": 100.5443,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 539.3,
+      "mapY": 754.0,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N4",
+      "nameTh": "สนามเป้า",
+      "nameEn": "Sanam Pao",
+      "lat": 13.7729,
+      "lon": 100.5417,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 538.9,
+      "mapY": 783.4,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "N3",
+      "nameTh": "อนุสาวรีย์ชัยสมรภูมิ",
+      "nameEn": "Victory Monument",
+      "lat": 13.7649,
+      "lon": 100.5375,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 509.2,
+      "mapY": 812.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "N2",
+      "nameTh": "พญาไท",
+      "nameEn": "Phaya Thai",
+      "lat": 13.7566,
+      "lon": 100.5337,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 481.5,
+      "mapY": 839.7,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "N1",
+      "nameTh": "ราชเทวี",
+      "nameEn": "Ratchathewi",
+      "lat": 13.7519,
+      "lon": 100.5316,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 480.9,
+      "mapY": 875.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "CEN",
+      "nameTh": "สยาม",
+      "nameEn": "Siam",
+      "lat": 13.7455,
+      "lon": 100.534,
+      "lines": [
+        "SUKHUMVIT",
+        "SILOM"
+      ],
+      "mapX": 480.3,
+      "mapY": 905.2,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "E1",
+      "nameTh": "ชิดลม",
+      "nameEn": "Chit Lom",
+      "lat": 13.7441,
+      "lon": 100.5432,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 518.7,
+      "mapY": 905.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E2",
+      "nameTh": "เพลินจิต",
+      "nameEn": "Phloen Chit",
+      "lat": 13.7432,
+      "lon": 100.5486,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 547.0,
+      "mapY": 875.5,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E3",
+      "nameTh": "นานา",
+      "nameEn": "Nana",
+      "lat": 13.7404,
+      "lon": 100.5551,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 546.4,
+      "mapY": 907.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "E4",
+      "nameTh": "อโศก",
+      "nameEn": "Asok",
+      "lat": 13.7373,
+      "lon": 100.5601,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 566.7,
+      "mapY": 928.1,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "E5",
+      "nameTh": "พร้อมพงษ์",
+      "nameEn": "Phrom Phong",
+      "lat": 13.7304,
+      "lon": 100.5697,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 587.4,
+      "mapY": 949.0,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "E6",
+      "nameTh": "ทองหล่อ",
+      "nameEn": "Thong Lo",
+      "lat": 13.7241,
+      "lon": 100.5786,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 611.3,
+      "mapY": 973.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E7",
+      "nameTh": "เอกมัย",
+      "nameEn": "Ekkamai",
+      "lat": 13.7195,
+      "lon": 100.5853,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 632.4,
+      "mapY": 993.9,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "E8",
+      "nameTh": "พระโขนง",
+      "nameEn": "Phra Khanong",
+      "lat": 13.7154,
+      "lon": 100.5917,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 653.5,
+      "mapY": 1014.8,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "E9",
+      "nameTh": "อ่อนนุช",
+      "nameEn": "On Nut",
+      "lat": 13.7057,
+      "lon": 100.6013,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 674.6,
+      "mapY": 1035.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E10",
+      "nameTh": "บางจาก",
+      "nameEn": "Bang Chak",
+      "lat": 13.6963,
+      "lon": 100.6046,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 695.6,
+      "mapY": 1056.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E11",
+      "nameTh": "ปุณณวิถี",
+      "nameEn": "Punnawithi",
+      "lat": 13.6892,
+      "lon": 100.6094,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 716.7,
+      "mapY": 1077.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E12",
+      "nameTh": "อุดมสุข",
+      "nameEn": "Udom Suk",
+      "lat": 13.6797,
+      "lon": 100.6096,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 695.3,
+      "mapY": 1098.6,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "E13",
+      "nameTh": "บางนา",
+      "nameEn": "Bang Na",
+      "lat": 13.668,
+      "lon": 100.6046,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 695.2,
+      "mapY": 1128.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E14",
+      "nameTh": "แบริ่ง",
+      "nameEn": "Bearing",
+      "lat": 13.6614,
+      "lon": 100.6017,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 672.5,
+      "mapY": 1151.1,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "E15",
+      "nameTh": "สำโรง",
+      "nameEn": "Samrong",
+      "lat": 13.646,
+      "lon": 100.598,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 672.6,
+      "mapY": 1211.1,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "E16",
+      "nameTh": "ปู่เจ้า",
+      "nameEn": "Pu Chao",
+      "lat": 13.634125,
+      "lon": 100.598875,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 672.6,
+      "mapY": 1263.6,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E17",
+      "nameTh": "ช้างเอราวัณ",
+      "nameEn": "Chang Erawan",
+      "lat": 13.62145,
+      "lon": 100.59011,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 648.7,
+      "mapY": 1287.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "E18",
+      "nameTh": "โรงเรียนนายเรือ",
+      "nameEn": "Royal Thai Naval Academy",
+      "lat": 13.610375,
+      "lon": 100.600625,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 690.7,
+      "mapY": 1329.6,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E19",
+      "nameTh": "ปากน้ำ",
+      "nameEn": "Pak Nam",
+      "lat": 13.5985,
+      "lon": 100.6015,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 690.7,
+      "mapY": 1370.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E20",
+      "nameTh": "ศรีนครินทร์",
+      "nameEn": "Srinagarindra",
+      "lat": 13.585875,
+      "lon": 100.603,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 690.7,
+      "mapY": 1411.5,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E21",
+      "nameTh": "แพรกษา",
+      "nameEn": "Phraek Sa",
+      "lat": 13.57325,
+      "lon": 100.6045,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 690.7,
+      "mapY": 1452.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E22",
+      "nameTh": "สายลวด",
+      "nameEn": "Sai Luat",
+      "lat": 13.560625,
+      "lon": 100.606,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 690.7,
+      "mapY": 1494.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "E23",
+      "nameTh": "เคหะฯ",
+      "nameEn": "Kheha",
+      "lat": 13.548,
+      "lon": 100.6075,
+      "lines": [
+        "SUKHUMVIT"
+      ],
+      "mapX": 690.7,
+      "mapY": 1535.1,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "W1",
+      "nameTh": "สนามกีฬาแห่งชาติ",
+      "nameEn": "National Stadium",
+      "lat": 13.7463,
+      "lon": 100.5296,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 459.1,
+      "mapY": 884.1,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "S1",
+      "nameTh": "ราชดำริ",
+      "nameEn": "Ratchadamri",
+      "lat": 13.7397,
+      "lon": 100.5395,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 501.0,
+      "mapY": 926.1,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "S2",
+      "nameTh": "ศาลาแดง",
+      "nameEn": "Sala Daeng",
+      "lat": 13.7286,
+      "lon": 100.5345,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 479.3,
+      "mapY": 946.8,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "S3",
+      "nameTh": "ช่องนนทรี",
+      "nameEn": "Chong Nonsi",
+      "lat": 13.7237,
+      "lon": 100.529,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 451.3,
+      "mapY": 975.1,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "S4",
+      "nameTh": "เซนต์หลุยส์",
+      "nameEn": "Saint Louis",
+      "lat": 13.7215,
+      "lon": 100.5232,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 430.6,
+      "mapY": 996.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "S5",
+      "nameTh": "สุรศักดิ์",
+      "nameEn": "Surasak",
+      "lat": 13.7194,
+      "lon": 100.5163,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 409.9,
+      "mapY": 974.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "S6",
+      "nameTh": "สะพานตากสิน",
+      "nameEn": "Saphan Taksin",
+      "lat": 13.7189,
+      "lon": 100.5142,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 389.1,
+      "mapY": 995.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "S7",
+      "nameTh": "กรุงธนบุรี",
+      "nameEn": "Krung Thon Buri",
+      "lat": 13.7207,
+      "lon": 100.5015,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 367.4,
+      "mapY": 973.4,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "S8",
+      "nameTh": "วงเวียนใหญ่",
+      "nameEn": "Wongwian Yai",
+      "lat": 13.7207,
+      "lon": 100.489,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 337.8,
+      "mapY": 973.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "S9",
+      "nameTh": "โพธิ์นิมิตร",
+      "nameEn": "Pho Nimit",
+      "lat": 13.7182,
+      "lon": 100.4826,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 308.0,
+      "mapY": 973.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "S10",
+      "nameTh": "ตลาดพลู",
+      "nameEn": "Talat Phlu",
+      "lat": 13.7157,
+      "lon": 100.4762,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 279.7,
+      "mapY": 1001.9,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "S11",
+      "nameTh": "วุฒากาศ",
+      "nameEn": "Wutthakat",
+      "lat": 13.71815,
+      "lon": 100.46705,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 258.6,
+      "mapY": 980.9,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "S12",
+      "nameTh": "บางหว้า",
+      "nameEn": "Bang Wa",
+      "lat": 13.7206,
+      "lon": 100.4579,
+      "lines": [
+        "SILOM"
+      ],
+      "mapX": 222.8,
+      "mapY": 981.1,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "G1",
+      "nameTh": "กรุงธนบุรี",
+      "nameEn": "Krung Thon Buri",
+      "lat": 13.7207,
+      "lon": 100.5015,
+      "lines": [
+        "GOLD"
+      ],
+      "mapX": 367.3,
+      "mapY": 987.2,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "G2",
+      "nameTh": "เจริญนคร",
+      "nameEn": "Charoen Nakhon",
+      "lat": 13.726478,
+      "lon": 100.509032,
+      "lines": [
+        "GOLD"
+      ],
+      "mapX": 393.7,
+      "mapY": 960.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "G3",
+      "nameTh": "คลองสาน",
+      "nameEn": "Khlong San",
+      "lat": 13.73,
+      "lon": 100.51,
+      "lines": [
+        "GOLD"
+      ],
+      "mapX": 393.7,
+      "mapY": 930.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL01",
+      "nameTh": "ท่าพระ",
+      "nameEn": "Tha Phra",
+      "lat": 13.7294,
+      "lon": 100.4742,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 306.7,
+      "mapY": 946.5,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "BL02",
+      "nameTh": "จรัญฯ 13",
+      "nameEn": "Charan 13",
+      "lat": 13.73961,
+      "lon": 100.47077,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 286.4,
+      "mapY": 925.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL03",
+      "nameTh": "ไฟฉาย",
+      "nameEn": "Fai Chai",
+      "lat": 13.755333,
+      "lon": 100.473867,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 287.2,
+      "mapY": 865.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL04",
+      "nameTh": "บางขุนนนท์",
+      "nameEn": "Bang Khun Non",
+      "lat": 13.7683,
+      "lon": 100.4737,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 287.7,
+      "mapY": 806.6,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL05",
+      "nameTh": "บางยี่ขัน",
+      "nameEn": "Bang Yi Khan",
+      "lat": 13.7733,
+      "lon": 100.48085,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 308.6,
+      "mapY": 786.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL06",
+      "nameTh": "สิรินธร",
+      "nameEn": "Sirindhorn",
+      "lat": 13.7783,
+      "lon": 100.488,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 329.2,
+      "mapY": 767.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL07",
+      "nameTh": "บางพลัด",
+      "nameEn": "Bang Phlat",
+      "lat": 13.787533,
+      "lon": 100.499,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 349.7,
+      "mapY": 747.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL08",
+      "nameTh": "บางอ้อ",
+      "nameEn": "Bang O",
+      "lat": 13.796767,
+      "lon": 100.51,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 370.6,
+      "mapY": 727.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL09",
+      "nameTh": "บางโพ",
+      "nameEn": "Bang Pho",
+      "lat": 13.806,
+      "lon": 100.521,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 397.8,
+      "mapY": 701.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL10",
+      "nameTh": "เตาปูน",
+      "nameEn": "Tao Poon",
+      "lat": 13.806,
+      "lon": 100.529,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 420.0,
+      "mapY": 680.4,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "BL11",
+      "nameTh": "บางซื่อ",
+      "nameEn": "Bang Sue",
+      "lat": 13.8028,
+      "lon": 100.538,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 442.8,
+      "mapY": 706.7,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "BL12",
+      "nameTh": "กำแพงเพชร",
+      "nameEn": "Kamphaeng Phet",
+      "lat": 13.8025,
+      "lon": 100.546,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 502.9,
+      "mapY": 705.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL13",
+      "nameTh": "สวนจตุจักร",
+      "nameEn": "Chatuchak Park",
+      "lat": 13.8022,
+      "lon": 100.554,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 543.6,
+      "mapY": 705.0,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "BL14",
+      "nameTh": "พหลโยธิน",
+      "nameEn": "Phahon Yothin",
+      "lat": 13.8135,
+      "lon": 100.5601,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 546.9,
+      "mapY": 669.9,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "BL15",
+      "nameTh": "ลาดพร้าว",
+      "nameEn": "Lat Phrao",
+      "lat": 13.8163,
+      "lon": 100.5619,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 550.4,
+      "mapY": 635.1,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "BL16",
+      "nameTh": "รัชดาภิเษก",
+      "nameEn": "Ratchadaphisek",
+      "lat": 13.803467,
+      "lon": 100.566067,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 593.1,
+      "mapY": 675.5,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL17",
+      "nameTh": "สุทธิสาร",
+      "nameEn": "Sutthisan",
+      "lat": 13.790633,
+      "lon": 100.570233,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 595.0,
+      "mapY": 734.8,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL18",
+      "nameTh": "ห้วยขวาง",
+      "nameEn": "Huai Khwang",
+      "lat": 13.7778,
+      "lon": 100.5744,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 597.1,
+      "mapY": 785.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL19",
+      "nameTh": "ศูนย์วัฒนธรรมแห่งประเทศไทย",
+      "nameEn": "Thailand Cultural Centre",
+      "lat": 13.7666,
+      "lon": 100.5697,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 599.2,
+      "mapY": 828.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL20",
+      "nameTh": "พระราม 9",
+      "nameEn": "Phra Ram 9",
+      "lat": 13.758,
+      "lon": 100.5654,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 572.7,
+      "mapY": 855.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL21",
+      "nameTh": "เพชรบุรี",
+      "nameEn": "Phetchaburi",
+      "lat": 13.7486,
+      "lon": 100.5657,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 612.1,
+      "mapY": 894.9,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "BL22",
+      "nameTh": "สุขุมวิท",
+      "nameEn": "Sukhumvit",
+      "lat": 13.7385,
+      "lon": 100.5615,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 580.3,
+      "mapY": 927.7,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "BL23",
+      "nameTh": "ศูนย์การประชุมแห่งชาติสิริกิติ์",
+      "nameEn": "Queen Sirikit National Convention Centre",
+      "lat": 13.7231,
+      "lon": 100.5601,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 580.3,
+      "mapY": 981.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL24",
+      "nameTh": "คลองเตย",
+      "nameEn": "Khlong Toei",
+      "lat": 13.7226,
+      "lon": 100.5533,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 543.2,
+      "mapY": 981.6,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL25",
+      "nameTh": "ลุมพินี",
+      "nameEn": "Lumphini",
+      "lat": 13.7256,
+      "lon": 100.5457,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 517.8,
+      "mapY": 956.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL26",
+      "nameTh": "สีลม",
+      "nameEn": "Si Lom",
+      "lat": 13.7292,
+      "lon": 100.5364,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 488.6,
+      "mapY": 956.2,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "BL27",
+      "nameTh": "สามย่าน",
+      "nameEn": "Sam Yan",
+      "lat": 13.7325,
+      "lon": 100.5296,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 457.9,
+      "mapY": 925.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL28",
+      "nameTh": "หัวลำโพง",
+      "nameEn": "Hua Lamphong",
+      "lat": 13.7377,
+      "lon": 100.517,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 427.9,
+      "mapY": 925.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL29",
+      "nameTh": "วัดมังกร",
+      "nameEn": "Wat Mangkon",
+      "lat": 13.743,
+      "lon": 100.51,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 406.8,
+      "mapY": 904.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL30",
+      "nameTh": "สามยอด",
+      "nameEn": "Sam Yot",
+      "lat": 13.7452,
+      "lon": 100.5015,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 377.0,
+      "mapY": 904.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "BL31",
+      "nameTh": "สนามไชย",
+      "nameEn": "Sanam Chai",
+      "lat": 13.744,
+      "lon": 100.494,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 347.6,
+      "mapY": 904.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL32",
+      "nameTh": "อิสรภาพ",
+      "nameEn": "Itsaraphap",
+      "lat": 13.74,
+      "lon": 100.4855,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 327.1,
+      "mapY": 925.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL34",
+      "nameTh": "บางไผ่",
+      "nameEn": "Bang Phai",
+      "lat": 13.7303,
+      "lon": 100.4717,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 271.7,
+      "mapY": 946.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL35",
+      "nameTh": "บางหว้า",
+      "nameEn": "Bang Wa",
+      "lat": 13.7206,
+      "lon": 100.4579,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 236.8,
+      "mapY": 981.2,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "BL36",
+      "nameTh": "เพชรเกษม 48",
+      "nameEn": "Phetkasem 48",
+      "lat": 13.717067,
+      "lon": 100.4416,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 181.1,
+      "mapY": 981.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL37",
+      "nameTh": "ภาษีเจริญ",
+      "nameEn": "Phasi Charoen",
+      "lat": 13.713533,
+      "lon": 100.4253,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 129.0,
+      "mapY": 981.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL38",
+      "nameTh": "บางแค",
+      "nameEn": "Bang Khae",
+      "lat": 13.71,
+      "lon": 100.409,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 83.4,
+      "mapY": 981.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "BL39",
+      "nameTh": "หลักสอง",
+      "nameEn": "Lak Song",
+      "lat": 13.706,
+      "lon": 100.4045,
+      "lines": [
+        "BLUE"
+      ],
+      "mapX": 52.1,
+      "mapY": 1012.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PP01",
+      "nameTh": "คลองบางไผ่",
+      "nameEn": "Khlong Bang Phai",
+      "lat": 13.8783,
+      "lon": 100.403,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 56.5,
+      "mapY": 453.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PP02",
+      "nameTh": "ตลาดบางใหญ่",
+      "nameEn": "Talad Bang Yai",
+      "lat": 13.880978,
+      "lon": 100.409218,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 86.5,
+      "mapY": 453.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PP03",
+      "nameTh": "สามแยกบางใหญ่",
+      "nameEn": "Sam Yaek Bang Yai",
+      "lat": 13.871071,
+      "lon": 100.427286,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 129.0,
+      "mapY": 495.8,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PP04",
+      "nameTh": "บางพลู",
+      "nameEn": "Bang Phlu",
+      "lat": 13.867457,
+      "lon": 100.439429,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 174.2,
+      "mapY": 495.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PP05",
+      "nameTh": "บางรักใหญ่",
+      "nameEn": "Bang Rak Yai",
+      "lat": 13.863843,
+      "lon": 100.451571,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 216.6,
+      "mapY": 495.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PP06",
+      "nameTh": "บางรักน้อย-ท่าอิฐ",
+      "nameEn": "Bang Rak Noi Tha It",
+      "lat": 13.87467,
+      "lon": 100.45621,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 238.9,
+      "mapY": 473.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PP07",
+      "nameTh": "ไทรม้า",
+      "nameEn": "Sai Ma",
+      "lat": 13.856614,
+      "lon": 100.475857,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 281.2,
+      "mapY": 516.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PP08",
+      "nameTh": "สะพานพระนั่งเกล้า",
+      "nameEn": "Phra Nang Klao Bridge",
+      "lat": 13.853,
+      "lon": 100.488,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 313.4,
+      "mapY": 548.6,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PP09",
+      "nameTh": "แยกนนทบุรี 1",
+      "nameEn": "Yaek Nonthaburi 1",
+      "lat": 13.855333,
+      "lon": 100.496667,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 343.2,
+      "mapY": 548.9,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PP10",
+      "nameTh": "บางกระสอ",
+      "nameEn": "Bang Krasor",
+      "lat": 13.857667,
+      "lon": 100.505333,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 373.0,
+      "mapY": 549.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PP11",
+      "nameTh": "ศูนย์ราชการนนทบุรี",
+      "nameEn": "Nonthaburi Civic Center",
+      "lat": 13.86,
+      "lon": 100.514,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 413.3,
+      "mapY": 549.5,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "PP12",
+      "nameTh": "กระทรวงสาธารณสุข",
+      "nameEn": "Ministry of Public Health",
+      "lat": 13.85125,
+      "lon": 100.51675,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 412.9,
+      "mapY": 579.9,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PP13",
+      "nameTh": "แยกติวานนท์",
+      "nameEn": "Yaek Tiwanon",
+      "lat": 13.8425,
+      "lon": 100.5195,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 412.4,
+      "mapY": 609.9,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PP14",
+      "nameTh": "วงศ์สว่าง",
+      "nameEn": "Wong Sawang",
+      "lat": 13.83375,
+      "lon": 100.52225,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 411.8,
+      "mapY": 647.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PP15",
+      "nameTh": "บางซ่อน",
+      "nameEn": "Bang Son",
+      "lat": 13.825,
+      "lon": 100.525,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 368.8,
+      "mapY": 689.7,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "PP16",
+      "nameTh": "เตาปูน",
+      "nameEn": "Tao Poon",
+      "lat": 13.806,
+      "lon": 100.529,
+      "lines": [
+        "PURPLE"
+      ],
+      "mapX": 412.2,
+      "mapY": 689.7,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "YL01",
+      "nameTh": "ลาดพร้าว",
+      "nameEn": "Lat Phrao",
+      "lat": 13.8163,
+      "lon": 100.5619,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 560.8,
+      "mapY": 646.4,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "YL02",
+      "nameTh": "ภาวนา",
+      "nameEn": "Phawana",
+      "lat": 13.80012,
+      "lon": 100.58424,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 603.7,
+      "mapY": 690.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL03",
+      "nameTh": "โชคชัย 4",
+      "nameEn": "Chok Chai 4",
+      "lat": 13.794725,
+      "lon": 100.594268,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 645.8,
+      "mapY": 732.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "YL04",
+      "nameTh": "ลาดพร้าว 71",
+      "nameEn": "Lat Phrao 71",
+      "lat": 13.78731,
+      "lon": 100.60712,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 688.2,
+      "mapY": 775.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "YL05",
+      "nameTh": "ลาดพร้าว 83",
+      "nameEn": "Lat Phrao 83",
+      "lat": 13.78366,
+      "lon": 100.61371,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 730.7,
+      "mapY": 775.5,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL06",
+      "nameTh": "มหาดไทย",
+      "nameEn": "Mahat Thai",
+      "lat": 13.77806,
+      "lon": 100.62369,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 731.0,
+      "mapY": 806.6,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "YL07",
+      "nameTh": "ลาดพร้าว 101",
+      "nameEn": "Lat Phrao 101",
+      "lat": 13.77436,
+      "lon": 100.63036,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 761.2,
+      "mapY": 836.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "YL08",
+      "nameTh": "บางกะปิ",
+      "nameEn": "Bang Kapi",
+      "lat": 13.766,
+      "lon": 100.644,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 804.5,
+      "mapY": 836.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL09",
+      "nameTh": "แยกลำสาลี",
+      "nameEn": "Yaek Lam Sali",
+      "lat": 13.761357,
+      "lon": 100.645494,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 803.7,
+      "mapY": 881.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL10",
+      "nameTh": "ศรีกรีฑา",
+      "nameEn": "Si Kritha",
+      "lat": 13.75075,
+      "lon": 100.6449,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 752.8,
+      "mapY": 883.5,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "YL11",
+      "nameTh": "หัวหมาก",
+      "nameEn": "Hua Mak",
+      "lat": 13.748,
+      "lon": 100.644,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 713.4,
+      "mapY": 886.0,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "YL12",
+      "nameTh": "กลันตัน",
+      "nameEn": "Kalantan",
+      "lat": 13.72562,
+      "lon": 100.64175,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 774.5,
+      "mapY": 887.1,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL13",
+      "nameTh": "ศรีนุช",
+      "nameEn": "Si Nut",
+      "lat": 13.711076,
+      "lon": 100.644163,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 775.5,
+      "mapY": 948.6,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL14",
+      "nameTh": "ศรีนครินทร์ 38",
+      "nameEn": "Srinagarindra 38",
+      "lat": 13.70061,
+      "lon": 100.64658,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 776.3,
+      "mapY": 1009.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL15",
+      "nameTh": "สวนหลวง ร.9",
+      "nameEn": "Suan Luang Rama IX",
+      "lat": 13.69079,
+      "lon": 100.64709,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 776.8,
+      "mapY": 1070.5,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL16",
+      "nameTh": "ศรีอุดม",
+      "nameEn": "Si Udom",
+      "lat": 13.676508,
+      "lon": 100.646114,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 777.1,
+      "mapY": 1129.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "YL17",
+      "nameTh": "ศรีเอี่ยม",
+      "nameEn": "Si Iam",
+      "lat": 13.667646,
+      "lon": 100.645126,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 807.0,
+      "mapY": 1158.9,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL18",
+      "nameTh": "ศรีลาซาล",
+      "nameEn": "Si La Salle",
+      "lat": 13.65599,
+      "lon": 100.64231,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 807.0,
+      "mapY": 1198.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL19",
+      "nameTh": "ศรีแบริ่ง",
+      "nameEn": "Si Bearing",
+      "lat": 13.643549,
+      "lon": 100.636271,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 785.8,
+      "mapY": 1220.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL20",
+      "nameTh": "ศรีด่าน",
+      "nameEn": "Si Dan",
+      "lat": 13.633208,
+      "lon": 100.630065,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 763.1,
+      "mapY": 1242.8,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "YL21",
+      "nameTh": "ศรีเทพา",
+      "nameEn": "Si Thepha",
+      "lat": 13.629949,
+      "lon": 100.622649,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 740.8,
+      "mapY": 1265.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL22",
+      "nameTh": "ทิพวัล",
+      "nameEn": "Thipphawan",
+      "lat": 13.636678,
+      "lon": 100.610075,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 717.8,
+      "mapY": 1242.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "YL23",
+      "nameTh": "สำโรง",
+      "nameEn": "Samrong",
+      "lat": 13.646,
+      "lon": 100.598,
+      "lines": [
+        "YELLOW"
+      ],
+      "mapX": 686.6,
+      "mapY": 1211.0,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "PK01",
+      "nameTh": "ศูนย์ราชการนนทบุรี",
+      "nameEn": "Nonthaburi Civic Center",
+      "lat": 13.860148,
+      "lon": 100.513241,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 403.1,
+      "mapY": 559.4,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "PK02",
+      "nameTh": "แคราย",
+      "nameEn": "Khae Rai",
+      "lat": 13.862733,
+      "lon": 100.520612,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 431.1,
+      "mapY": 529.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK03",
+      "nameTh": "สนามบินน้ำ",
+      "nameEn": "Sanambin Nam",
+      "lat": 13.874183,
+      "lon": 100.516322,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 392.4,
+      "mapY": 491.1,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK04",
+      "nameTh": "สามัคคี",
+      "nameEn": "Samakkhi",
+      "lat": 13.889197,
+      "lon": 100.510649,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 392.4,
+      "mapY": 440.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK05",
+      "nameTh": "กรมชลประทาน",
+      "nameEn": "Royal Irrigation Department",
+      "lat": 13.898298,
+      "lon": 100.507225,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 392.4,
+      "mapY": 410.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK06",
+      "nameTh": "แยกปากเกร็ด",
+      "nameEn": "Yaek Pak Kret",
+      "lat": 13.906313,
+      "lon": 100.505401,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 392.4,
+      "mapY": 380.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK07",
+      "nameTh": "เลี่ยงเมืองปากเกร็ด",
+      "nameEn": "Pak Kret Bypass",
+      "lat": 13.90642,
+      "lon": 100.51582,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 422.4,
+      "mapY": 380.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK08",
+      "nameTh": "แจ้งวัฒนะ-ปากเกร็ด 28",
+      "nameEn": "Chaeng Watthana Pak Kret 28",
+      "lat": 13.9041,
+      "lon": 100.52918,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 456.0,
+      "mapY": 380.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK09",
+      "nameTh": "ศรีรัช",
+      "nameEn": "Si Rat",
+      "lat": 13.900575,
+      "lon": 100.53989,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 486.0,
+      "mapY": 380.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK10",
+      "nameTh": "เมืองทองธานี",
+      "nameEn": "Muang Thong Thani",
+      "lat": 13.897484,
+      "lon": 100.548324,
+      "lines": [
+        "PINK",
+        "PINK_MT"
+      ],
+      "mapX": 516.0,
+      "mapY": 380.3,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "PK11",
+      "nameTh": "แจ้งวัฒนะ 14",
+      "nameEn": "Chaeng Watthana 14",
+      "lat": 13.89316,
+      "lon": 100.56037,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 554.8,
+      "mapY": 380.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK12",
+      "nameTh": "ศูนย์ราชการเฉลิมพระเกียรติ",
+      "nameEn": "Government Complex",
+      "lat": 13.890715,
+      "lon": 100.567304,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 576.2,
+      "mapY": 401.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK13",
+      "nameTh": "โทรคมนาคมแห่งชาติ",
+      "nameEn": "National Telecom",
+      "lat": 13.88743,
+      "lon": 100.57579,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 623.8,
+      "mapY": 401.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK14",
+      "nameTh": "หลักสี่",
+      "nameEn": "Lak Si",
+      "lat": 13.884108,
+      "lon": 100.582584,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 623.9,
+      "mapY": 445.5,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "PK15",
+      "nameTh": "ราชภัฏพระนคร",
+      "nameEn": "Rajabhat Phranakhon",
+      "lat": 13.8798,
+      "lon": 100.58952,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 661.4,
+      "mapY": 443.9,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK16",
+      "nameTh": "วัดพระศรีมหาธาตุ",
+      "nameEn": "Wat Phra Sri Mahathat",
+      "lat": 13.87448,
+      "lon": 100.59724,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 685.5,
+      "mapY": 466.1,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "PK17",
+      "nameTh": "รามอินทรา 3",
+      "nameEn": "Ram Inthra 3",
+      "lat": 13.87082,
+      "lon": 100.60286,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 707.4,
+      "mapY": 487.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK18",
+      "nameTh": "ลาดปลาเค้า",
+      "nameEn": "Lat Pla Khao",
+      "lat": 13.862703,
+      "lon": 100.61794,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 732.1,
+      "mapY": 511.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK19",
+      "nameTh": "รามอินทรา กม.4",
+      "nameEn": "Ram Inthra Kor Mor 4",
+      "lat": 13.85825,
+      "lon": 100.62618,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 755.7,
+      "mapY": 535.0,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK20",
+      "nameTh": "มัยลาภ",
+      "nameEn": "Maiyalap",
+      "lat": 13.85504,
+      "lon": 100.63222,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 796.3,
+      "mapY": 535.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK21",
+      "nameTh": "วัชรพล",
+      "nameEn": "Vacharaphol",
+      "lat": 13.849197,
+      "lon": 100.64283,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 831.4,
+      "mapY": 570.1,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK22",
+      "nameTh": "รามอินทรา กม.6",
+      "nameEn": "Ram Inthra Kor Mor 6",
+      "lat": 13.8452,
+      "lon": 100.65033,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 852.6,
+      "mapY": 591.5,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK23",
+      "nameTh": "คู้บอน",
+      "nameEn": "Khu Bon",
+      "lat": 13.84048,
+      "lon": 100.65907,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 873.7,
+      "mapY": 612.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK24",
+      "nameTh": "รามอินทรา กม.9",
+      "nameEn": "Ram Inthra Kor Mor 9",
+      "lat": 13.833832,
+      "lon": 100.667485,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 894.8,
+      "mapY": 634.1,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK25",
+      "nameTh": "วงแหวนรามอินทรา",
+      "nameEn": "Wong Waen Ram Inthra",
+      "lat": 13.82464,
+      "lon": 100.67704,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 921.1,
+      "mapY": 660.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK26",
+      "nameTh": "นพรัตน์",
+      "nameEn": "Nopparat",
+      "lat": 13.816575,
+      "lon": 100.685552,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 942.3,
+      "mapY": 639.7,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK27",
+      "nameTh": "บางชัน",
+      "nameEn": "Bang Chan",
+      "lat": 13.81271,
+      "lon": 100.70341,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 987.3,
+      "mapY": 639.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK28",
+      "nameTh": "เศรษฐบุตรบำเพ็ญ",
+      "nameEn": "Setthabutbamphen",
+      "lat": 13.812704,
+      "lon": 100.713211,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 1017.3,
+      "mapY": 640.0,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "PK29",
+      "nameTh": "ตลาดมีนบุรี",
+      "nameEn": "Min Buri Market",
+      "lat": 13.81255,
+      "lon": 100.72565,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 1057.2,
+      "mapY": 640.1,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "PK30",
+      "nameTh": "มีนบุรี",
+      "nameEn": "Min Buri",
+      "lat": 13.80847,
+      "lon": 100.73266,
+      "lines": [
+        "PINK"
+      ],
+      "mapX": 1080.2,
+      "mapY": 663.2,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "MT01",
+      "nameTh": "อิมแพ็ค เมืองทองธานี",
+      "nameEn": "Impact Muang Thong Thani",
+      "lat": 13.9109,
+      "lon": 100.54433,
+      "lines": [
+        "PINK_MT"
+      ],
+      "mapX": 516.0,
+      "mapY": 350.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "MT02",
+      "nameTh": "ทะเลสาบเมืองทองธานี",
+      "nameEn": "Muang Thong Thani Lake",
+      "lat": 13.91768,
+      "lon": 100.54536,
+      "lines": [
+        "PINK_MT"
+      ],
+      "mapX": 516.0,
+      "mapY": 320.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "RN01",
+      "nameTh": "กลางกรุงเทพอภิวัฒน์",
+      "nameEn": "Krung Thep Aphiwat Central Terminal",
+      "lat": 13.8028,
+      "lon": 100.538,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 442.4,
+      "mapY": 691.5,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "RN02",
+      "nameTh": "จตุจักร",
+      "nameEn": "Chatuchak",
+      "lat": 13.818,
+      "lon": 100.548,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 443.1,
+      "mapY": 630.8,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "RN03",
+      "nameTh": "วัดเสมียนนารี",
+      "nameEn": "Wat Samian Nari",
+      "lat": 13.841655,
+      "lon": 100.557528,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 486.2,
+      "mapY": 587.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "RN04",
+      "nameTh": "บางเขน",
+      "nameEn": "Bang Khen",
+      "lat": 13.8515,
+      "lon": 100.562,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 529.1,
+      "mapY": 544.3,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "RN05",
+      "nameTh": "ทุ่งสองห้อง",
+      "nameEn": "Thung Song Hong",
+      "lat": 13.86825,
+      "lon": 100.569,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 571.7,
+      "mapY": 500.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "RN06",
+      "nameTh": "หลักสี่",
+      "nameEn": "Lak Si",
+      "lat": 13.885,
+      "lon": 100.576,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 614.1,
+      "mapY": 457.1,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "RN07",
+      "nameTh": "การเคหะ",
+      "nameEn": "Kan Kheha",
+      "lat": 13.899,
+      "lon": 100.588,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 654.9,
+      "mapY": 416.7,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "RN08",
+      "nameTh": "ดอนเมือง",
+      "nameEn": "Don Mueang",
+      "lat": 13.913,
+      "lon": 100.6,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 655.1,
+      "mapY": 360.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "RN09",
+      "nameTh": "หลักหก",
+      "nameEn": "Lak Hok",
+      "lat": 13.965808,
+      "lon": 100.605325,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 655.2,
+      "mapY": 300.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "RN10",
+      "nameTh": "รังสิต",
+      "nameEn": "Rangsit",
+      "lat": 13.986,
+      "lon": 100.618,
+      "lines": [
+        "DARKRED"
+      ],
+      "mapX": 655.3,
+      "mapY": 240.0,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "RW01",
+      "nameTh": "กลางกรุงเทพอภิวัฒน์",
+      "nameEn": "Krung Thep Aphiwat Central Terminal",
+      "lat": 13.8028,
+      "lon": 100.538,
+      "lines": [
+        "LIGHTRED"
+      ],
+      "mapX": 431.3,
+      "mapY": 700.8,
+      "labelSide": "right",
+      "interchange": true
+    },
+    {
+      "id": "RW02",
+      "nameTh": "บางซ่อน",
+      "nameEn": "Bang Son",
+      "lat": 13.825,
+      "lon": 100.525,
+      "lines": [
+        "LIGHTRED"
+      ],
+      "mapX": 368.2,
+      "mapY": 704.1,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "RW03",
+      "nameTh": "บางบำหรุ",
+      "nameEn": "Bang Bamru",
+      "lat": 13.791703,
+      "lon": 100.477658,
+      "lines": [
+        "LIGHTRED"
+      ],
+      "mapX": 304.7,
+      "mapY": 707.8,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "RW04",
+      "nameTh": "ตลิ่งชัน",
+      "nameEn": "Taling Chan",
+      "lat": 13.779,
+      "lon": 100.436,
+      "lines": [
+        "LIGHTRED"
+      ],
+      "mapX": 241.3,
+      "mapY": 711.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "A8",
+      "nameTh": "พญาไท",
+      "nameEn": "Phaya Thai",
+      "lat": 13.7566,
+      "lon": 100.5337,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 492.0,
+      "mapY": 849.6,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "A7",
+      "nameTh": "ราชปรารภ",
+      "nameEn": "Ratchaprarop",
+      "lat": 13.758,
+      "lon": 100.541,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 535.4,
+      "mapY": 892.3,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "A6",
+      "nameTh": "มักกะสัน",
+      "nameEn": "Makkasan",
+      "lat": 13.751,
+      "lon": 100.562,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 597.0,
+      "mapY": 893.1,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "A5",
+      "nameTh": "รามคำแหง",
+      "nameEn": "Ramkhamhaeng",
+      "lat": 13.753,
+      "lon": 100.62,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 659.5,
+      "mapY": 896.8,
+      "labelSide": "right",
+      "interchange": false
+    },
+    {
+      "id": "A4",
+      "nameTh": "หัวหมาก",
+      "nameEn": "Hua Mak",
+      "lat": 13.748,
+      "lon": 100.644,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 703.2,
+      "mapY": 897.2,
+      "labelSide": "left",
+      "interchange": true
+    },
+    {
+      "id": "A3",
+      "nameTh": "บ้านทับช้าง",
+      "nameEn": "Ban Thap Chang",
+      "lat": 13.742,
+      "lon": 100.679,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 761.6,
+      "mapY": 898.4,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "A2",
+      "nameTh": "ลาดกระบัง",
+      "nameEn": "Lat Krabang",
+      "lat": 13.728,
+      "lon": 100.75,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 821.6,
+      "mapY": 898.2,
+      "labelSide": "left",
+      "interchange": false
+    },
+    {
+      "id": "A1",
+      "nameTh": "สุวรรณภูมิ",
+      "nameEn": "Suvarnabhumi",
+      "lat": 13.6961,
+      "lon": 100.7472,
+      "lines": [
+        "ARL"
+      ],
+      "mapX": 881.8,
+      "mapY": 897.5,
+      "labelSide": "right",
+      "interchange": false
+    }
+  ],
+  "edges": [
+    {
+      "fromId": "N24",
+      "toId": "N23",
+      "lineId": "SUKHUMVIT",
+      "distM": 2272.3,
+      "travelSec": 263.7
+    },
+    {
+      "fromId": "N23",
+      "toId": "N22",
+      "lineId": "SUKHUMVIT",
+      "distM": 902.3,
+      "travelSec": 122.8
+    },
+    {
+      "fromId": "N22",
+      "toId": "N21",
+      "lineId": "SUKHUMVIT",
+      "distM": 927.2,
+      "travelSec": 125.4
+    },
+    {
+      "fromId": "N21",
+      "toId": "N20",
+      "lineId": "SUKHUMVIT",
+      "distM": 1807.9,
+      "travelSec": 216.0
+    },
+    {
+      "fromId": "N20",
+      "toId": "N19",
+      "lineId": "SUKHUMVIT",
+      "distM": 1046.3,
+      "travelSec": 137.6
+    },
+    {
+      "fromId": "N19",
+      "toId": "N18",
+      "lineId": "SUKHUMVIT",
+      "distM": 766.9,
+      "travelSec": 108.9
+    },
+    {
+      "fromId": "N18",
+      "toId": "N17",
+      "lineId": "SUKHUMVIT",
+      "distM": 1080.5,
+      "travelSec": 141.1
+    },
+    {
+      "fromId": "N17",
+      "toId": "N16",
+      "lineId": "SUKHUMVIT",
+      "distM": 858.1,
+      "travelSec": 118.3
+    },
+    {
+      "fromId": "N16",
+      "toId": "N15",
+      "lineId": "SUKHUMVIT",
+      "distM": 1476.1,
+      "travelSec": 181.8
+    },
+    {
+      "fromId": "N15",
+      "toId": "N14",
+      "lineId": "SUKHUMVIT",
+      "distM": 736.2,
+      "travelSec": 105.7
+    },
+    {
+      "fromId": "N14",
+      "toId": "N13",
+      "lineId": "SUKHUMVIT",
+      "distM": 1249.9,
+      "travelSec": 158.6
+    },
+    {
+      "fromId": "N13",
+      "toId": "N12",
+      "lineId": "SUKHUMVIT",
+      "distM": 959.0,
+      "travelSec": 128.6
+    },
+    {
+      "fromId": "N12",
+      "toId": "N11",
+      "lineId": "SUKHUMVIT",
+      "distM": 995.2,
+      "travelSec": 132.4
+    },
+    {
+      "fromId": "N11",
+      "toId": "N10",
+      "lineId": "SUKHUMVIT",
+      "distM": 736.3,
+      "travelSec": 105.7
+    },
+    {
+      "fromId": "N10",
+      "toId": "N9",
+      "lineId": "SUKHUMVIT",
+      "distM": 984.5,
+      "travelSec": 131.3
+    },
+    {
+      "fromId": "N9",
+      "toId": "N8",
+      "lineId": "SUKHUMVIT",
+      "distM": 1770.0,
+      "travelSec": 212.1
+    },
+    {
+      "fromId": "N8",
+      "toId": "N7",
+      "lineId": "SUKHUMVIT",
+      "distM": 1069.6,
+      "travelSec": 140.0
+    },
+    {
+      "fromId": "N7",
+      "toId": "N5",
+      "lineId": "SUKHUMVIT",
+      "distM": 1672.8,
+      "travelSec": 202.1
+    },
+    {
+      "fromId": "N5",
+      "toId": "N4",
+      "lineId": "SUKHUMVIT",
+      "distM": 806.6,
+      "travelSec": 113.0
+    },
+    {
+      "fromId": "N4",
+      "toId": "N3",
+      "lineId": "SUKHUMVIT",
+      "distM": 998.5,
+      "travelSec": 132.7
+    },
+    {
+      "fromId": "N3",
+      "toId": "N2",
+      "lineId": "SUKHUMVIT",
+      "distM": 1010.1,
+      "travelSec": 133.9
+    },
+    {
+      "fromId": "N2",
+      "toId": "N1",
+      "lineId": "SUKHUMVIT",
+      "distM": 569.7,
+      "travelSec": 88.6
+    },
+    {
+      "fromId": "N1",
+      "toId": "CEN",
+      "lineId": "SUKHUMVIT",
+      "distM": 757.4,
+      "travelSec": 107.9
+    },
+    {
+      "fromId": "CEN",
+      "toId": "E1",
+      "lineId": "SUKHUMVIT",
+      "distM": 1005.8,
+      "travelSec": 133.5
+    },
+    {
+      "fromId": "E1",
+      "toId": "E2",
+      "lineId": "SUKHUMVIT",
+      "distM": 591.8,
+      "travelSec": 90.9
+    },
+    {
+      "fromId": "E2",
+      "toId": "E3",
+      "lineId": "SUKHUMVIT",
+      "distM": 768.0,
+      "travelSec": 109.0
+    },
+    {
+      "fromId": "E3",
+      "toId": "E4",
+      "lineId": "SUKHUMVIT",
+      "distM": 640.7,
+      "travelSec": 95.9
+    },
+    {
+      "fromId": "E4",
+      "toId": "E5",
+      "lineId": "SUKHUMVIT",
+      "distM": 1289.9,
+      "travelSec": 162.7
+    },
+    {
+      "fromId": "E5",
+      "toId": "E6",
+      "lineId": "SUKHUMVIT",
+      "distM": 1189.5,
+      "travelSec": 152.4
+    },
+    {
+      "fromId": "E6",
+      "toId": "E7",
+      "lineId": "SUKHUMVIT",
+      "distM": 886.2,
+      "travelSec": 121.2
+    },
+    {
+      "fromId": "E7",
+      "toId": "E8",
+      "lineId": "SUKHUMVIT",
+      "distM": 828.1,
+      "travelSec": 115.2
+    },
+    {
+      "fromId": "E8",
+      "toId": "E9",
+      "lineId": "SUKHUMVIT",
+      "distM": 1496.3,
+      "travelSec": 183.9
+    },
+    {
+      "fromId": "E9",
+      "toId": "E10",
+      "lineId": "SUKHUMVIT",
+      "distM": 1104.4,
+      "travelSec": 143.6
+    },
+    {
+      "fromId": "E10",
+      "toId": "E11",
+      "lineId": "SUKHUMVIT",
+      "distM": 944.6,
+      "travelSec": 127.2
+    },
+    {
+      "fromId": "E11",
+      "toId": "E12",
+      "lineId": "SUKHUMVIT",
+      "distM": 1056.6,
+      "travelSec": 138.7
+    },
+    {
+      "fromId": "E12",
+      "toId": "E13",
+      "lineId": "SUKHUMVIT",
+      "distM": 1408.7,
+      "travelSec": 174.9
+    },
+    {
+      "fromId": "E13",
+      "toId": "E14",
+      "lineId": "SUKHUMVIT",
+      "distM": 798.0,
+      "travelSec": 112.1
+    },
+    {
+      "fromId": "E14",
+      "toId": "E15",
+      "lineId": "SUKHUMVIT",
+      "distM": 1758.5,
+      "travelSec": 210.9
+    },
+    {
+      "fromId": "E15",
+      "toId": "E16",
+      "lineId": "SUKHUMVIT",
+      "distM": 1323.8,
+      "travelSec": 166.2
+    },
+    {
+      "fromId": "E16",
+      "toId": "E17",
+      "lineId": "SUKHUMVIT",
+      "distM": 1698.1,
+      "travelSec": 204.7
+    },
+    {
+      "fromId": "E17",
+      "toId": "E18",
+      "lineId": "SUKHUMVIT",
+      "distM": 1675.7,
+      "travelSec": 202.4
+    },
+    {
+      "fromId": "E18",
+      "toId": "E19",
+      "lineId": "SUKHUMVIT",
+      "distM": 1323.8,
+      "travelSec": 166.2
+    },
+    {
+      "fromId": "E19",
+      "toId": "E20",
+      "lineId": "SUKHUMVIT",
+      "distM": 1413.2,
+      "travelSec": 175.4
+    },
+    {
+      "fromId": "E20",
+      "toId": "E21",
+      "lineId": "SUKHUMVIT",
+      "distM": 1413.2,
+      "travelSec": 175.4
+    },
+    {
+      "fromId": "E21",
+      "toId": "E22",
+      "lineId": "SUKHUMVIT",
+      "distM": 1413.2,
+      "travelSec": 175.4
+    },
+    {
+      "fromId": "E22",
+      "toId": "E23",
+      "lineId": "SUKHUMVIT",
+      "distM": 1413.2,
+      "travelSec": 175.4
+    },
+    {
+      "fromId": "W1",
+      "toId": "CEN",
+      "lineId": "SILOM",
+      "distM": 483.5,
+      "travelSec": 79.7
+    },
+    {
+      "fromId": "CEN",
+      "toId": "S1",
+      "lineId": "SILOM",
+      "distM": 876.8,
+      "travelSec": 120.2
+    },
+    {
+      "fromId": "S1",
+      "toId": "S2",
+      "lineId": "SILOM",
+      "distM": 1347.3,
+      "travelSec": 168.6
+    },
+    {
+      "fromId": "S2",
+      "toId": "S3",
+      "lineId": "SILOM",
+      "distM": 806.1,
+      "travelSec": 112.9
+    },
+    {
+      "fromId": "S3",
+      "toId": "S4",
+      "lineId": "SILOM",
+      "distM": 672.6,
+      "travelSec": 99.2
+    },
+    {
+      "fromId": "S4",
+      "toId": "S5",
+      "lineId": "SILOM",
+      "distM": 781.1,
+      "travelSec": 110.3
+    },
+    {
+      "fromId": "S5",
+      "toId": "S6",
+      "lineId": "SILOM",
+      "distM": 233.6,
+      "travelSec": 54.0
+    },
+    {
+      "fromId": "S6",
+      "toId": "S7",
+      "lineId": "SILOM",
+      "distM": 1386.4,
+      "travelSec": 172.6
+    },
+    {
+      "fromId": "S7",
+      "toId": "S8",
+      "lineId": "SILOM",
+      "distM": 1350.3,
+      "travelSec": 168.9
+    },
+    {
+      "fromId": "S8",
+      "toId": "S9",
+      "lineId": "SILOM",
+      "distM": 745.1,
+      "travelSec": 106.6
+    },
+    {
+      "fromId": "S9",
+      "toId": "S10",
+      "lineId": "SILOM",
+      "distM": 745.1,
+      "travelSec": 106.6
+    },
+    {
+      "fromId": "S10",
+      "toId": "S11",
+      "lineId": "SILOM",
+      "distM": 1025.3,
+      "travelSec": 135.5
+    },
+    {
+      "fromId": "S11",
+      "toId": "S12",
+      "lineId": "SILOM",
+      "distM": 1025.3,
+      "travelSec": 135.5
+    },
+    {
+      "fromId": "G1",
+      "toId": "G2",
+      "lineId": "GOLD",
+      "distM": 1036.7,
+      "travelSec": 174.3
+    },
+    {
+      "fromId": "G2",
+      "toId": "G3",
+      "lineId": "GOLD",
+      "distM": 405.3,
+      "travelSec": 83.4
+    },
+    {
+      "fromId": "BL01",
+      "toId": "BL02",
+      "lineId": "BLUE",
+      "distM": 1194.2,
+      "travelSec": 157.8
+    },
+    {
+      "fromId": "BL02",
+      "toId": "BL03",
+      "lineId": "BLUE",
+      "distM": 1780.0,
+      "travelSec": 218.1
+    },
+    {
+      "fromId": "BL03",
+      "toId": "BL04",
+      "lineId": "BLUE",
+      "distM": 1442.0,
+      "travelSec": 183.3
+    },
+    {
+      "fromId": "BL04",
+      "toId": "BL05",
+      "lineId": "BLUE",
+      "distM": 951.5,
+      "travelSec": 132.9
+    },
+    {
+      "fromId": "BL05",
+      "toId": "BL06",
+      "lineId": "BLUE",
+      "distM": 951.5,
+      "travelSec": 132.9
+    },
+    {
+      "fromId": "BL06",
+      "toId": "BL07",
+      "lineId": "BLUE",
+      "distM": 1570.1,
+      "travelSec": 196.5
+    },
+    {
+      "fromId": "BL07",
+      "toId": "BL08",
+      "lineId": "BLUE",
+      "distM": 1570.1,
+      "travelSec": 196.5
+    },
+    {
+      "fromId": "BL08",
+      "toId": "BL09",
+      "lineId": "BLUE",
+      "distM": 1570.0,
+      "travelSec": 196.5
+    },
+    {
+      "fromId": "BL09",
+      "toId": "BL10",
+      "lineId": "BLUE",
+      "distM": 863.9,
+      "travelSec": 123.9
+    },
+    {
+      "fromId": "BL10",
+      "toId": "BL11",
+      "lineId": "BLUE",
+      "distM": 1034.9,
+      "travelSec": 141.5
+    },
+    {
+      "fromId": "BL11",
+      "toId": "BL12",
+      "lineId": "BLUE",
+      "distM": 864.5,
+      "travelSec": 123.9
+    },
+    {
+      "fromId": "BL12",
+      "toId": "BL13",
+      "lineId": "BLUE",
+      "distM": 864.5,
+      "travelSec": 123.9
+    },
+    {
+      "fromId": "BL13",
+      "toId": "BL14",
+      "lineId": "BLUE",
+      "distM": 1418.7,
+      "travelSec": 180.9
+    },
+    {
+      "fromId": "BL14",
+      "toId": "BL15",
+      "lineId": "BLUE",
+      "distM": 367.0,
+      "travelSec": 72.8
+    },
+    {
+      "fromId": "BL15",
+      "toId": "BL16",
+      "lineId": "BLUE",
+      "distM": 1496.2,
+      "travelSec": 188.9
+    },
+    {
+      "fromId": "BL16",
+      "toId": "BL17",
+      "lineId": "BLUE",
+      "distM": 1496.3,
+      "travelSec": 188.9
+    },
+    {
+      "fromId": "BL17",
+      "toId": "BL18",
+      "lineId": "BLUE",
+      "distM": 1496.2,
+      "travelSec": 188.9
+    },
+    {
+      "fromId": "BL18",
+      "toId": "BL19",
+      "lineId": "BLUE",
+      "distM": 1344.9,
+      "travelSec": 173.3
+    },
+    {
+      "fromId": "BL19",
+      "toId": "BL20",
+      "lineId": "BLUE",
+      "distM": 1063.1,
+      "travelSec": 144.3
+    },
+    {
+      "fromId": "BL20",
+      "toId": "BL21",
+      "lineId": "BLUE",
+      "distM": 1045.7,
+      "travelSec": 142.6
+    },
+    {
+      "fromId": "BL21",
+      "toId": "BL22",
+      "lineId": "BLUE",
+      "distM": 1211.2,
+      "travelSec": 159.6
+    },
+    {
+      "fromId": "BL22",
+      "toId": "BL23",
+      "lineId": "BLUE",
+      "distM": 1719.1,
+      "travelSec": 211.8
+    },
+    {
+      "fromId": "BL23",
+      "toId": "BL24",
+      "lineId": "BLUE",
+      "distM": 736.6,
+      "travelSec": 110.8
+    },
+    {
+      "fromId": "BL24",
+      "toId": "BL25",
+      "lineId": "BLUE",
+      "distM": 886.1,
+      "travelSec": 126.1
+    },
+    {
+      "fromId": "BL25",
+      "toId": "BL26",
+      "lineId": "BLUE",
+      "distM": 1081.4,
+      "travelSec": 146.2
+    },
+    {
+      "fromId": "BL26",
+      "toId": "BL27",
+      "lineId": "BLUE",
+      "distM": 821.1,
+      "travelSec": 119.5
+    },
+    {
+      "fromId": "BL27",
+      "toId": "BL28",
+      "lineId": "BLUE",
+      "distM": 1478.7,
+      "travelSec": 187.1
+    },
+    {
+      "fromId": "BL28",
+      "toId": "BL29",
+      "lineId": "BLUE",
+      "distM": 958.6,
+      "travelSec": 133.6
+    },
+    {
+      "fromId": "BL29",
+      "toId": "BL30",
+      "lineId": "BLUE",
+      "distM": 950.1,
+      "travelSec": 132.7
+    },
+    {
+      "fromId": "BL30",
+      "toId": "BL31",
+      "lineId": "BLUE",
+      "distM": 821.0,
+      "travelSec": 119.4
+    },
+    {
+      "fromId": "BL31",
+      "toId": "BL32",
+      "lineId": "BLUE",
+      "distM": 1020.2,
+      "travelSec": 139.9
+    },
+    {
+      "fromId": "BL34",
+      "toId": "BL35",
+      "lineId": "BLUE",
+      "distM": 1840.0,
+      "travelSec": 224.3
+    },
+    {
+      "fromId": "BL35",
+      "toId": "BL36",
+      "lineId": "BLUE",
+      "distM": 1804.1,
+      "travelSec": 220.6
+    },
+    {
+      "fromId": "BL36",
+      "toId": "BL37",
+      "lineId": "BLUE",
+      "distM": 1804.1,
+      "travelSec": 220.6
+    },
+    {
+      "fromId": "BL37",
+      "toId": "BL38",
+      "lineId": "BLUE",
+      "distM": 1804.1,
+      "travelSec": 220.6
+    },
+    {
+      "fromId": "BL38",
+      "toId": "BL39",
+      "lineId": "BLUE",
+      "distM": 658.9,
+      "travelSec": 102.8
+    },
+    {
+      "fromId": "PP01",
+      "toId": "PP02",
+      "lineId": "PURPLE",
+      "distM": 734.3,
+      "travelSec": 105.5
+    },
+    {
+      "fromId": "PP02",
+      "toId": "PP03",
+      "lineId": "PURPLE",
+      "distM": 2240.0,
+      "travelSec": 260.4
+    },
+    {
+      "fromId": "PP03",
+      "toId": "PP04",
+      "lineId": "PURPLE",
+      "distM": 1371.1,
+      "travelSec": 171.0
+    },
+    {
+      "fromId": "PP04",
+      "toId": "PP05",
+      "lineId": "PURPLE",
+      "distM": 1371.0,
+      "travelSec": 171.0
+    },
+    {
+      "fromId": "PP05",
+      "toId": "PP06",
+      "lineId": "PURPLE",
+      "distM": 1303.9,
+      "travelSec": 164.1
+    },
+    {
+      "fromId": "PP06",
+      "toId": "PP07",
+      "lineId": "PURPLE",
+      "distM": 2920.5,
+      "travelSec": 330.4
+    },
+    {
+      "fromId": "PP07",
+      "toId": "PP08",
+      "lineId": "PURPLE",
+      "distM": 1371.2,
+      "travelSec": 171.0
+    },
+    {
+      "fromId": "PP08",
+      "toId": "PP09",
+      "lineId": "PURPLE",
+      "distM": 971.0,
+      "travelSec": 129.9
+    },
+    {
+      "fromId": "PP09",
+      "toId": "PP10",
+      "lineId": "PURPLE",
+      "distM": 970.9,
+      "travelSec": 129.9
+    },
+    {
+      "fromId": "PP10",
+      "toId": "PP11",
+      "lineId": "PURPLE",
+      "distM": 971.0,
+      "travelSec": 129.9
+    },
+    {
+      "fromId": "PP11",
+      "toId": "PP12",
+      "lineId": "PURPLE",
+      "distM": 1017.2,
+      "travelSec": 134.6
+    },
+    {
+      "fromId": "PP12",
+      "toId": "PP13",
+      "lineId": "PURPLE",
+      "distM": 1017.2,
+      "travelSec": 134.6
+    },
+    {
+      "fromId": "PP13",
+      "toId": "PP14",
+      "lineId": "PURPLE",
+      "distM": 1017.3,
+      "travelSec": 134.6
+    },
+    {
+      "fromId": "PP14",
+      "toId": "PP15",
+      "lineId": "PURPLE",
+      "distM": 1017.3,
+      "travelSec": 134.6
+    },
+    {
+      "fromId": "PP15",
+      "toId": "PP16",
+      "lineId": "PURPLE",
+      "distM": 2156.4,
+      "travelSec": 251.8
+    },
+    {
+      "fromId": "YL01",
+      "toId": "YL02",
+      "lineId": "YELLOW",
+      "distM": 3009.3,
+      "travelSec": 391.1
+    },
+    {
+      "fromId": "YL02",
+      "toId": "YL03",
+      "lineId": "YELLOW",
+      "distM": 1238.0,
+      "travelSec": 178.6
+    },
+    {
+      "fromId": "YL03",
+      "toId": "YL04",
+      "lineId": "YELLOW",
+      "distM": 1614.3,
+      "travelSec": 223.7
+    },
+    {
+      "fromId": "YL04",
+      "toId": "YL05",
+      "lineId": "YELLOW",
+      "distM": 819.3,
+      "travelSec": 128.3
+    },
+    {
+      "fromId": "YL05",
+      "toId": "YL06",
+      "lineId": "YELLOW",
+      "distM": 1244.7,
+      "travelSec": 179.4
+    },
+    {
+      "fromId": "YL06",
+      "toId": "YL07",
+      "lineId": "YELLOW",
+      "distM": 829.5,
+      "travelSec": 129.5
+    },
+    {
+      "fromId": "YL07",
+      "toId": "YL08",
+      "lineId": "YELLOW",
+      "distM": 1741.9,
+      "travelSec": 239.0
+    },
+    {
+      "fromId": "YL08",
+      "toId": "YL09",
+      "lineId": "YELLOW",
+      "distM": 540.9,
+      "travelSec": 94.9
+    },
+    {
+      "fromId": "YL09",
+      "toId": "YL10",
+      "lineId": "YELLOW",
+      "distM": 1181.2,
+      "travelSec": 171.7
+    },
+    {
+      "fromId": "YL10",
+      "toId": "YL11",
+      "lineId": "YELLOW",
+      "distM": 320.9,
+      "travelSec": 68.5
+    },
+    {
+      "fromId": "YL11",
+      "toId": "YL12",
+      "lineId": "YELLOW",
+      "distM": 2500.4,
+      "travelSec": 330.0
+    },
+    {
+      "fromId": "YL12",
+      "toId": "YL13",
+      "lineId": "YELLOW",
+      "distM": 1638.1,
+      "travelSec": 226.6
+    },
+    {
+      "fromId": "YL13",
+      "toId": "YL14",
+      "lineId": "YELLOW",
+      "distM": 1192.7,
+      "travelSec": 173.1
+    },
+    {
+      "fromId": "YL14",
+      "toId": "YL15",
+      "lineId": "YELLOW",
+      "distM": 1093.3,
+      "travelSec": 161.2
+    },
+    {
+      "fromId": "YL15",
+      "toId": "YL16",
+      "lineId": "YELLOW",
+      "distM": 1591.6,
+      "travelSec": 221.0
+    },
+    {
+      "fromId": "YL16",
+      "toId": "YL17",
+      "lineId": "YELLOW",
+      "distM": 991.2,
+      "travelSec": 148.9
+    },
+    {
+      "fromId": "YL17",
+      "toId": "YL18",
+      "lineId": "YELLOW",
+      "distM": 1331.3,
+      "travelSec": 189.8
+    },
+    {
+      "fromId": "YL18",
+      "toId": "YL19",
+      "lineId": "YELLOW",
+      "distM": 1529.6,
+      "travelSec": 213.5
+    },
+    {
+      "fromId": "YL19",
+      "toId": "YL20",
+      "lineId": "YELLOW",
+      "distM": 1331.1,
+      "travelSec": 189.7
+    },
+    {
+      "fromId": "YL20",
+      "toId": "YL21",
+      "lineId": "YELLOW",
+      "distM": 879.5,
+      "travelSec": 135.5
+    },
+    {
+      "fromId": "YL21",
+      "toId": "YL22",
+      "lineId": "YELLOW",
+      "distM": 1551.2,
+      "travelSec": 216.1
+    },
+    {
+      "fromId": "YL22",
+      "toId": "YL23",
+      "lineId": "YELLOW",
+      "distM": 1666.4,
+      "travelSec": 230.0
+    },
+    {
+      "fromId": "PK01",
+      "toId": "PK02",
+      "lineId": "PINK",
+      "distM": 846.1,
+      "travelSec": 131.5
+    },
+    {
+      "fromId": "PK02",
+      "toId": "PK03",
+      "lineId": "PINK",
+      "distM": 1354.8,
+      "travelSec": 192.6
+    },
+    {
+      "fromId": "PK03",
+      "toId": "PK04",
+      "lineId": "PINK",
+      "distM": 1778.3,
+      "travelSec": 243.4
+    },
+    {
+      "fromId": "PK04",
+      "toId": "PK05",
+      "lineId": "PINK",
+      "distM": 1077.4,
+      "travelSec": 159.3
+    },
+    {
+      "fromId": "PK05",
+      "toId": "PK06",
+      "lineId": "PINK",
+      "distM": 912.7,
+      "travelSec": 139.5
+    },
+    {
+      "fromId": "PK06",
+      "toId": "PK07",
+      "lineId": "PINK",
+      "distM": 1124.6,
+      "travelSec": 165.0
+    },
+    {
+      "fromId": "PK07",
+      "toId": "PK08",
+      "lineId": "PINK",
+      "distM": 1464.9,
+      "travelSec": 205.8
+    },
+    {
+      "fromId": "PK08",
+      "toId": "PK09",
+      "lineId": "PINK",
+      "distM": 1220.7,
+      "travelSec": 176.5
+    },
+    {
+      "fromId": "PK09",
+      "toId": "PK10",
+      "lineId": "PINK",
+      "distM": 973.1,
+      "travelSec": 146.8
+    },
+    {
+      "fromId": "PK10",
+      "toId": "PK11",
+      "lineId": "PINK",
+      "distM": 1386.3,
+      "travelSec": 196.4
+    },
+    {
+      "fromId": "PK11",
+      "toId": "PK12",
+      "lineId": "PINK",
+      "distM": 796.3,
+      "travelSec": 125.6
+    },
+    {
+      "fromId": "PK12",
+      "toId": "PK13",
+      "lineId": "PINK",
+      "distM": 986.2,
+      "travelSec": 148.3
+    },
+    {
+      "fromId": "PK13",
+      "toId": "PK14",
+      "lineId": "PINK",
+      "distM": 821.2,
+      "travelSec": 128.5
+    },
+    {
+      "fromId": "PK14",
+      "toId": "PK15",
+      "lineId": "PINK",
+      "distM": 888.8,
+      "travelSec": 136.7
+    },
+    {
+      "fromId": "PK15",
+      "toId": "PK16",
+      "lineId": "PINK",
+      "distM": 1022.0,
+      "travelSec": 152.6
+    },
+    {
+      "fromId": "PK16",
+      "toId": "PK17",
+      "lineId": "PINK",
+      "distM": 730.5,
+      "travelSec": 117.7
+    },
+    {
+      "fromId": "PK17",
+      "toId": "PK18",
+      "lineId": "PINK",
+      "distM": 1861.4,
+      "travelSec": 253.4
+    },
+    {
+      "fromId": "PK18",
+      "toId": "PK19",
+      "lineId": "PINK",
+      "distM": 1018.1,
+      "travelSec": 152.2
+    },
+    {
+      "fromId": "PK19",
+      "toId": "PK20",
+      "lineId": "PINK",
+      "distM": 743.4,
+      "travelSec": 119.2
+    },
+    {
+      "fromId": "PK20",
+      "toId": "PK21",
+      "lineId": "PINK",
+      "distM": 1316.9,
+      "travelSec": 188.0
+    },
+    {
+      "fromId": "PK21",
+      "toId": "PK22",
+      "lineId": "PINK",
+      "distM": 923.7,
+      "travelSec": 140.8
+    },
+    {
+      "fromId": "PK22",
+      "toId": "PK23",
+      "lineId": "PINK",
+      "distM": 1079.8,
+      "travelSec": 159.6
+    },
+    {
+      "fromId": "PK23",
+      "toId": "PK24",
+      "lineId": "PINK",
+      "distM": 1171.3,
+      "travelSec": 170.6
+    },
+    {
+      "fromId": "PK24",
+      "toId": "PK25",
+      "lineId": "PINK",
+      "distM": 1452.3,
+      "travelSec": 204.3
+    },
+    {
+      "fromId": "PK25",
+      "toId": "PK26",
+      "lineId": "PINK",
+      "distM": 1284.1,
+      "travelSec": 184.1
+    },
+    {
+      "fromId": "PK26",
+      "toId": "PK27",
+      "lineId": "PINK",
+      "distM": 1975.6,
+      "travelSec": 267.1
+    },
+    {
+      "fromId": "PK27",
+      "toId": "PK28",
+      "lineId": "PINK",
+      "distM": 1058.3,
+      "travelSec": 157.0
+    },
+    {
+      "fromId": "PK28",
+      "toId": "PK29",
+      "lineId": "PINK",
+      "distM": 1343.3,
+      "travelSec": 191.2
+    },
+    {
+      "fromId": "PK29",
+      "toId": "PK30",
+      "lineId": "PINK",
+      "distM": 882.5,
+      "travelSec": 135.9
+    },
+    {
+      "fromId": "PK10",
+      "toId": "MT01",
+      "lineId": "PINK_MT",
+      "distM": 1552.8,
+      "travelSec": 216.3
+    },
+    {
+      "fromId": "MT01",
+      "toId": "MT02",
+      "lineId": "PINK_MT",
+      "distM": 762.1,
+      "travelSec": 121.4
+    },
+    {
+      "fromId": "RN01",
+      "toId": "RN02",
+      "lineId": "DARKRED",
+      "distM": 2005.6,
+      "travelSec": 190.5
+    },
+    {
+      "fromId": "RN02",
+      "toId": "RN03",
+      "lineId": "DARKRED",
+      "distM": 2824.3,
+      "travelSec": 255.9
+    },
+    {
+      "fromId": "RN03",
+      "toId": "RN04",
+      "lineId": "DARKRED",
+      "distM": 1196.5,
+      "travelSec": 125.7
+    },
+    {
+      "fromId": "RN04",
+      "toId": "RN05",
+      "lineId": "DARKRED",
+      "distM": 2010.0,
+      "travelSec": 190.8
+    },
+    {
+      "fromId": "RN05",
+      "toId": "RN06",
+      "lineId": "DARKRED",
+      "distM": 2010.0,
+      "travelSec": 190.8
+    },
+    {
+      "fromId": "RN06",
+      "toId": "RN07",
+      "lineId": "DARKRED",
+      "distM": 2025.1,
+      "travelSec": 192.0
+    },
+    {
+      "fromId": "RN07",
+      "toId": "RN08",
+      "lineId": "DARKRED",
+      "distM": 2025.1,
+      "travelSec": 192.0
+    },
+    {
+      "fromId": "RN08",
+      "toId": "RN09",
+      "lineId": "DARKRED",
+      "distM": 5900.0,
+      "travelSec": 502.0
+    },
+    {
+      "fromId": "RN09",
+      "toId": "RN10",
+      "lineId": "DARKRED",
+      "distM": 2629.0,
+      "travelSec": 240.3
+    },
+    {
+      "fromId": "RW01",
+      "toId": "RW02",
+      "lineId": "LIGHTRED",
+      "distM": 2839.7,
+      "travelSec": 257.2
+    },
+    {
+      "fromId": "RW02",
+      "toId": "RW03",
+      "lineId": "LIGHTRED",
+      "distM": 6312.0,
+      "travelSec": 535.0
+    },
+    {
+      "fromId": "RW03",
+      "toId": "RW04",
+      "lineId": "LIGHTRED",
+      "distM": 4715.3,
+      "travelSec": 407.2
+    },
+    {
+      "fromId": "A8",
+      "toId": "A7",
+      "lineId": "ARL",
+      "distM": 803.7,
+      "travelSec": 94.3
+    },
+    {
+      "fromId": "A7",
+      "toId": "A6",
+      "lineId": "ARL",
+      "distM": 2398.0,
+      "travelSec": 221.8
+    },
+    {
+      "fromId": "A6",
+      "toId": "A5",
+      "lineId": "ARL",
+      "distM": 6268.4,
+      "travelSec": 531.5
+    },
+    {
+      "fromId": "A5",
+      "toId": "A4",
+      "lineId": "ARL",
+      "distM": 2651.1,
+      "travelSec": 242.1
+    },
+    {
+      "fromId": "A4",
+      "toId": "A3",
+      "lineId": "ARL",
+      "distM": 3838.8,
+      "travelSec": 337.1
+    },
+    {
+      "fromId": "A3",
+      "toId": "A2",
+      "lineId": "ARL",
+      "distM": 7825.5,
+      "travelSec": 656.0
+    },
+    {
+      "fromId": "A2",
+      "toId": "A1",
+      "lineId": "ARL",
+      "distM": 3560.0,
+      "travelSec": 314.8
+    },
+    {
+      "fromId": "BL32",
+      "toId": "BL01",
+      "lineId": "BLUE",
+      "distM": 1696.8,
+      "travelSec": 209.5
+    },
+    {
+      "fromId": "BL01",
+      "toId": "BL34",
+      "lineId": "BLUE",
+      "distM": 288.0,
+      "travelSec": 64.6
+    }
+  ],
+  "transfers": [
+    {
+      "fromId": "CEN",
+      "toId": "CEN",
+      "transferType": "PAID",
+      "walkSec": 120,
+      "exitRequired": false,
+      "isOfficial17Interchange": false,
+      "interchangeGroupId": null
+    },
+    {
+      "fromId": "PP16",
+      "toId": "BL10",
+      "transferType": "PAID_MULTI",
+      "walkSec": 180,
+      "exitRequired": false,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC01_TAO_POON"
+    },
+    {
+      "fromId": "RN01",
+      "toId": "RW01",
+      "transferType": "PAID",
+      "walkSec": 120,
+      "exitRequired": false,
+      "isOfficial17Interchange": false,
+      "interchangeGroupId": null
+    },
+    {
+      "fromId": "BL01",
+      "toId": "BL01",
+      "transferType": "PAID",
+      "walkSec": 90,
+      "exitRequired": false,
+      "isOfficial17Interchange": false,
+      "interchangeGroupId": null
+    },
+    {
+      "fromId": "S7",
+      "toId": "G1",
+      "transferType": "EXIT",
+      "walkSec": 180,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC02_KRUNG_THON_BURI"
+    },
+    {
+      "fromId": "S12",
+      "toId": "BL35",
+      "transferType": "EXIT",
+      "walkSec": 240,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC03_BANG_WA"
+    },
+    {
+      "fromId": "E4",
+      "toId": "BL22",
+      "transferType": "SKYWALK",
+      "walkSec": 180,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC04_ASOK_SUKHUMVIT"
+    },
+    {
+      "fromId": "N8",
+      "toId": "BL13",
+      "transferType": "SKYWALK",
+      "walkSec": 300,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC05_MO_CHIT_CHATUCHAK"
+    },
+    {
+      "fromId": "N9",
+      "toId": "BL14",
+      "transferType": "SKYWALK",
+      "walkSec": 240,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC06_HA_YAEK_PHAHON"
+    },
+    {
+      "fromId": "S2",
+      "toId": "BL26",
+      "transferType": "SKYWALK",
+      "walkSec": 300,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC07_SALA_DAENG_SILOM"
+    },
+    {
+      "fromId": "N2",
+      "toId": "A8",
+      "transferType": "SKYWALK",
+      "walkSec": 300,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC08_PHAYA_THAI"
+    },
+    {
+      "fromId": "BL21",
+      "toId": "A6",
+      "transferType": "SKYWALK",
+      "walkSec": 480,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC09_PHETCHABURI_MAKKASAN"
+    },
+    {
+      "fromId": "BL11",
+      "toId": "RN01",
+      "transferType": "EXIT",
+      "walkSec": 600,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC10_BANG_SUE_KTA"
+    },
+    {
+      "fromId": "BL11",
+      "toId": "RW01",
+      "transferType": "EXIT",
+      "walkSec": 600,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC10_BANG_SUE_KTA"
+    },
+    {
+      "fromId": "PP15",
+      "toId": "RW02",
+      "transferType": "EXIT",
+      "walkSec": 360,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC11_BANG_SON"
+    },
+    {
+      "fromId": "E15",
+      "toId": "YL23",
+      "transferType": "EXIT",
+      "walkSec": 300,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC12_SAMRONG"
+    },
+    {
+      "fromId": "N17",
+      "toId": "PK16",
+      "transferType": "EXIT",
+      "walkSec": 240,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC13_WAT_PHRA_SRI"
+    },
+    {
+      "fromId": "BL15",
+      "toId": "YL01",
+      "transferType": "EXIT",
+      "walkSec": 300,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC14_LAT_PHRAO"
+    },
+    {
+      "fromId": "YL11",
+      "toId": "A4",
+      "transferType": "EXIT",
+      "walkSec": 360,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC15_HUA_MAK"
+    },
+    {
+      "fromId": "PK14",
+      "toId": "RN06",
+      "transferType": "EXIT",
+      "walkSec": 360,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC16_LAK_SI"
+    },
+    {
+      "fromId": "PK01",
+      "toId": "PP11",
+      "transferType": "EXIT",
+      "walkSec": 240,
+      "exitRequired": true,
+      "isOfficial17Interchange": true,
+      "interchangeGroupId": "IC17_NONTHABURI_CIVIC"
+    },
+    {
+      "fromId": "PK10",
+      "toId": "PK10",
+      "transferType": "PAID",
+      "walkSec": 60,
+      "exitRequired": false,
+      "isOfficial17Interchange": false,
+      "interchangeGroupId": null
+    }
+  ]
+}

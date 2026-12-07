@@ -1,0 +1,34 @@
+{
+  "name": "bkk-fare-advisor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Thai-first Bangkok rail fare advisor: 17-45 THB (8 lines) vs 40 THB/day (Purple/Red) 2570 Pao Tang calculator",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sync-data": "python3 scripts/sync_from_trains.py"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
