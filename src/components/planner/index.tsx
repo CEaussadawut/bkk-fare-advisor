@@ -10,7 +10,6 @@ import {
   isCardEligible,
   passengerBadge,
   passengerPill,
-  routeStrategyLabel,
 } from "../../i18n";
 import { useAdvisorStore } from "../../state/store";
 import { StationCombobox } from "../map";
@@ -58,7 +57,9 @@ export function PresetBar() {
               onClick={() => applyPreset(p.id)}
             >
               <span className="planner-chip-name">{locale === "th" ? p.nameTh : p.nameEn}</span>
-              <span className="planner-chip-sub">{locale === "th" ? p.subtitleTh : p.subtitleEn}</span>
+              <span className="planner-chip-sub">
+                {locale === "th" ? p.subtitleTh : p.subtitleEn}
+              </span>
             </button>
           </li>
         ))}
@@ -71,7 +72,6 @@ export function PlannerPanel() {
   const uid = useId();
   const locale = useAdvisorStore((s) => s.locale);
   const profile = useAdvisorStore((s) => s.profile);
-  const verdict = useAdvisorStore((s) => s.verdict);
   const activeTripId = useAdvisorStore((s) => s.activeTripId);
   const mapPickTarget = useAdvisorStore((s) => s.mapPickTarget);
   const setPassengerType = useAdvisorStore((s) => s.setPassengerType);
@@ -82,16 +82,13 @@ export function PlannerPanel() {
   const removeTrip = useAdvisorStore((s) => s.removeTrip);
   const duplicateTrip = useAdvisorStore((s) => s.duplicateTrip);
   const swapTripStations = useAdvisorStore((s) => s.swapTripStations);
-  const selectRouteForTrip = useAdvisorStore((s) => s.selectRouteForTrip);
   const setMapPickTarget = useAdvisorStore((s) => s.setMapPickTarget);
+  const resetToDefault = useAdvisorStore((s) => s.resetToDefault);
   const s = getStrings(locale);
 
   const trip = profile.trips.find((t) => t.id === activeTripId) ?? profile.trips[0];
   if (!trip) return null;
 
-  const breakdown = verdict.tripBreakdowns.find((b) => b.tripId === trip.id);
-  const routes = breakdown?.routes ?? [];
-  const selectedIdx = trip.selectedRouteIndex ?? 0;
   const picking = (field: "origin" | "destination") =>
     mapPickTarget?.tripId === trip.id && mapPickTarget.field === field;
   const presetDays = [
@@ -102,135 +99,158 @@ export function PlannerPanel() {
 
   return (
     <section className="advisor-card planner" aria-label={s.plannerAria}>
-      <h2 className="planner-title">{s.plannerTitle}</h2>
-
-      <div className="planner-stations">
-        <StationCombobox
-          id={`${uid}-origin`}
-          label={s.origin}
-          value={trip.originId}
-          stations={NETWORK.stations}
-          lines={NETWORK.lines}
-          excludeStationId={trip.destinationId}
-          onChange={(id) => updateTrip(trip.id, { originId: id })}
-          onRequestMapPick={() => setMapPickTarget({ tripId: trip.id, field: "origin" })}
-          isPickingOnMap={picking("origin")}
-          locale={locale}
-        />
-        <button type="button" className="planner-swap" onClick={() => swapTripStations(trip.id)}>
-          <span aria-hidden="true">⇅ </span>
-          {s.swap}
+      <div className="planner-head">
+        <h2 className="planner-title">{s.plannerTitle}</h2>
+        <button
+          type="button"
+          className="planner-reset"
+          aria-label={s.resetAria}
+          onClick={resetToDefault}
+        >
+          <span aria-hidden="true">↺ </span>
+          {s.reset}
         </button>
-        <StationCombobox
-          id={`${uid}-dest`}
-          label={s.destination}
-          value={trip.destinationId}
-          stations={NETWORK.stations}
-          lines={NETWORK.lines}
-          excludeStationId={trip.originId}
-          onChange={(id) => updateTrip(trip.id, { destinationId: id })}
-          onRequestMapPick={() => setMapPickTarget({ tripId: trip.id, field: "destination" })}
-          isPickingOnMap={picking("destination")}
-          locale={locale}
-        />
       </div>
 
-      <fieldset className="planner-group">
-        <legend>{s.tripKind}</legend>
-        <div className="planner-pills">
-          <button
-            type="button"
-            className="planner-pill"
-            aria-pressed={trip.roundTrip}
-            onClick={() => updateTrip(trip.id, { roundTrip: true })}
-          >
-            {s.roundTrip}
+      <section className="planner-step" aria-labelledby={`${uid}-step1`}>
+        <h3 id={`${uid}-step1`} className="planner-step-title">
+          <span className="planner-step-num">1</span>
+          {s.stepStations}
+        </h3>
+        <div className="planner-stations">
+          <StationCombobox
+            id={`${uid}-origin`}
+            label={s.origin}
+            value={trip.originId}
+            stations={NETWORK.stations}
+            lines={NETWORK.lines}
+            excludeStationId={trip.destinationId}
+            onChange={(id) => updateTrip(trip.id, { originId: id })}
+            onRequestMapPick={() => setMapPickTarget({ tripId: trip.id, field: "origin" })}
+            isPickingOnMap={picking("origin")}
+            locale={locale}
+          />
+          <button type="button" className="planner-swap" onClick={() => swapTripStations(trip.id)}>
+            <span aria-hidden="true">⇅ </span>
+            {s.swap}
           </button>
-          <button
-            type="button"
-            className="planner-pill"
-            aria-pressed={!trip.roundTrip}
-            onClick={() => updateTrip(trip.id, { roundTrip: false })}
-          >
-            {s.oneWay}
-          </button>
+          <StationCombobox
+            id={`${uid}-dest`}
+            label={s.destination}
+            value={trip.destinationId}
+            stations={NETWORK.stations}
+            lines={NETWORK.lines}
+            excludeStationId={trip.originId}
+            onChange={(id) => updateTrip(trip.id, { destinationId: id })}
+            onRequestMapPick={() => setMapPickTarget({ tripId: trip.id, field: "destination" })}
+            isPickingOnMap={picking("destination")}
+            locale={locale}
+          />
         </div>
-      </fieldset>
+      </section>
 
-      <fieldset className="planner-group">
-        <legend>{s.daysTitle}</legend>
-        <div className="planner-pills">
-          {presetDays.map((d) => (
+      <section className="planner-step" aria-labelledby={`${uid}-step2`}>
+        <h3 id={`${uid}-step2`} className="planner-step-title">
+          <span className="planner-step-num">2</span>
+          {s.stepHabits}
+        </h3>
+        <fieldset className="planner-group">
+          <legend>{s.tripKind}</legend>
+          <div className="planner-pills">
             <button
-              key={d.n}
               type="button"
               className="planner-pill"
-              aria-pressed={trip.daysPerWeek === d.n}
-              onClick={() => updateTrip(trip.id, { daysPerWeek: d.n })}
+              aria-pressed={trip.roundTrip}
+              onClick={() => updateTrip(trip.id, { roundTrip: true })}
             >
-              {d.label}
+              {s.roundTrip}
             </button>
-          ))}
-          <label className="planner-days-custom">
-            <span>{s.daysCustom}</span>
-            <input
-              type="number"
-              min={1}
-              max={7}
-              inputMode="numeric"
-              value={trip.daysPerWeek}
-              onChange={(e) => {
-                const n = e.currentTarget.valueAsNumber;
-                if (Number.isFinite(n)) updateTrip(trip.id, { daysPerWeek: n });
-              }}
-            />
-          </label>
-        </div>
-      </fieldset>
+            <button
+              type="button"
+              className="planner-pill"
+              aria-pressed={!trip.roundTrip}
+              onClick={() => updateTrip(trip.id, { roundTrip: false })}
+            >
+              {s.oneWay}
+            </button>
+          </div>
+        </fieldset>
 
-      <fieldset className="planner-group">
-        <legend>{s.passengerTitle}</legend>
-        <div className="planner-pills">
-          {PASSENGER_TYPES.map((p: PassengerType) => {
-            const badge = passengerBadge(p, locale);
-            return (
+        <fieldset className="planner-group">
+          <legend>{s.daysTitle}</legend>
+          <div className="planner-pills">
+            {presetDays.map((d) => (
               <button
-                key={p}
+                key={d.n}
                 type="button"
                 className="planner-pill"
-                aria-pressed={profile.passengerType === p}
-                onClick={() => setPassengerType(p)}
+                aria-pressed={trip.daysPerWeek === d.n}
+                onClick={() => updateTrip(trip.id, { daysPerWeek: d.n })}
               >
-                {passengerPill(p, locale)}
-                {badge && <span className="planner-badge">{badge}</span>}
+                {d.label}
               </button>
-            );
-          })}
-        </div>
-      </fieldset>
+            ))}
+            <label className="planner-days-custom">
+              <span>{s.daysCustom}</span>
+              <input
+                type="number"
+                min={1}
+                max={7}
+                inputMode="numeric"
+                value={trip.daysPerWeek}
+                onChange={(e) => {
+                  const n = e.currentTarget.valueAsNumber;
+                  if (Number.isFinite(n)) updateTrip(trip.id, { daysPerWeek: n });
+                }}
+              />
+            </label>
+          </div>
+        </fieldset>
 
-      <div className="planner-group">
-        <label htmlFor={`${uid}-card`} className="planner-label">
-          {s.cardTitle}
-        </label>
-        <select
-          id={`${uid}-card`}
-          className="planner-select"
-          value={profile.cardType}
-          onChange={(e) => setCardType(e.currentTarget.value as CardType)}
-        >
-          {CARD_TYPES.map((c) => (
-            <option key={c} value={c}>
-              {cardLabel(c, locale)}
-            </option>
-          ))}
-        </select>
-        {!isCardEligible(profile.cardType) && (
-          <p className="planner-alert" role="alert">
-            {s.cardWarning}
-          </p>
-        )}
-      </div>
+        <fieldset className="planner-group">
+          <legend>{s.passengerTitle}</legend>
+          <div className="planner-pills">
+            {PASSENGER_TYPES.map((p: PassengerType) => {
+              const badge = passengerBadge(p, locale);
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  className="planner-pill"
+                  aria-pressed={profile.passengerType === p}
+                  onClick={() => setPassengerType(p)}
+                >
+                  {passengerPill(p, locale)}
+                  {badge && <span className="planner-badge">{badge}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <div className="planner-group">
+          <label htmlFor={`${uid}-card`} className="planner-label">
+            {s.cardTitle}
+          </label>
+          <select
+            id={`${uid}-card`}
+            className="planner-select"
+            value={profile.cardType}
+            onChange={(e) => setCardType(e.currentTarget.value as CardType)}
+          >
+            {CARD_TYPES.map((c) => (
+              <option key={c} value={c}>
+                {cardLabel(c, locale)}
+              </option>
+            ))}
+          </select>
+          {!isCardEligible(profile.cardType) && (
+            <p className="planner-alert" role="alert">
+              {s.cardWarning}
+            </p>
+          )}
+        </div>
+      </section>
 
       <details className="planner-advanced">
         <summary>{s.advanced}</summary>
@@ -278,28 +298,6 @@ export function PlannerPanel() {
           />
           <span>{s.breakOver30}</span>
         </label>
-
-        {routes.length > 1 && (
-          <fieldset className="planner-group">
-            <legend>{s.routeChoiceTitle}</legend>
-            <div className="planner-pills">
-              {routes.map((r, i) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className="planner-pill"
-                  aria-pressed={i === selectedIdx}
-                  onClick={() => selectRouteForTrip(trip.id, i)}
-                >
-                  {routeStrategyLabel(r.strategy, locale)}
-                  <span className="planner-badge">
-                    {s.routeMinutes(r.totalDurationMin)} · {s.routeBaht(r.normalFareOneWayThb)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-        )}
       </details>
     </section>
   );

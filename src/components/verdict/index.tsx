@@ -12,6 +12,7 @@ import {
   formatThb,
   getStrings,
   isCardEligible,
+  routeStrategyLabel,
   ruleCheckTitle,
   schemeLabel,
   tripDisplayName,
@@ -40,6 +41,65 @@ function lineName(lineId: LineId, locale: Locale): string {
 
 // ---------------------------------------------------------------------------
 
+function BestBadge({ label }: { label: string }) {
+  return (
+    <span className="verdict-badge verdict-badge-best">
+      <span aria-hidden="true">✓ </span>
+      {label}
+    </span>
+  );
+}
+
+/**
+ * Route-choice chips (fastest / fewest changes / lowest regular fare). Only shown when the
+ * engine found more than one sensible way to make the trip.
+ */
+function RouteSwitcher({
+  breakdown,
+  tripName,
+  locale,
+}: {
+  breakdown: TripComparisonBreakdown;
+  tripName: string;
+  locale: Locale;
+}) {
+  const s = getStrings(locale);
+  const storedIdx = useAdvisorStore(
+    (st) => st.profile.trips.find((t) => t.id === breakdown.tripId)?.selectedRouteIndex,
+  );
+  const selectRouteForTrip = useAdvisorStore((st) => st.selectRouteForTrip);
+  const setActiveTripId = useAdvisorStore((st) => st.setActiveTripId);
+  const { routes, selectedRoute } = breakdown;
+  if (routes.length < 2) return null;
+
+  // Trust the engine's resolved route first; fall back to the stored index.
+  const byId = selectedRoute ? routes.findIndex((r) => r.id === selectedRoute.id) : -1;
+  const selectedIdx = byId >= 0 ? byId : Math.min(storedIdx ?? 0, routes.length - 1);
+
+  return (
+    <div className="verdict-routes" role="group" aria-label={s.routeSwitchAria(tripName)}>
+      {routes.map((r, i) => (
+        <button
+          key={`${r.id}-${i}`}
+          type="button"
+          className="verdict-route"
+          aria-pressed={i === selectedIdx}
+          onClick={() => {
+            // Make this the active trip too, so the map draws the chosen route.
+            setActiveTripId(breakdown.tripId);
+            selectRouteForTrip(breakdown.tripId, i);
+          }}
+        >
+          <span className="verdict-route-name">{routeStrategyLabel(r.strategy, locale)}</span>
+          <span className="verdict-route-meta">
+            {s.routeChipMeta(r.totalDurationMin, r.normalFareOneWayThb)}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function TripSummary({ breakdown, index, locale }: { breakdown: TripComparisonBreakdown; index: number; locale: Locale }) {
   const s = getStrings(locale);
   const route = breakdown.selectedRoute;
@@ -49,6 +109,7 @@ function TripSummary({ breakdown, index, locale }: { breakdown: TripComparisonBr
       <h4>
         {name}: {stationName(breakdown.originId, locale)} → {stationName(breakdown.destinationId, locale)}
       </h4>
+      <RouteSwitcher breakdown={breakdown} tripName={name} locale={locale} />
       {route ? (
         <ol className="verdict-legs">
           {route.legs.map((leg, i) => {
@@ -116,10 +177,19 @@ export function VerdictDashboard() {
     { label: s.rowSaving, value: (id) => verdict.schemes[id].savingsVsNormalYearlyThb },
   ];
   const attention = verdict.ruleChecks.filter((r) => r.severity !== "info");
+  const schemeShort: Record<SchemeId, string> = {
+    normal: s.schemeNormal,
+    cap_17_45: s.schemeCap,
+    flat_40_day: s.schemeFlat,
+  };
 
   return (
     <section className="advisor-card verdict" aria-label={s.verdictAria}>
       <div className="verdict-hero" data-scheme={verdict.recommendedScheme}>
+        <p className="verdict-step">
+          <span className="verdict-step-num">3</span>
+          {s.stepResult}
+        </p>
         <h2 className="verdict-headline">{headline}</h2>
         {verdict.monthlySavingsVsNormalThb > 0 ? (
           <p className="verdict-savings">
@@ -161,13 +231,12 @@ export function VerdictDashboard() {
         <ul className="verdict-bars">
           {SCHEME_ORDER.map((id) => {
             const sc = verdict.schemes[id];
+            const isBest = id === verdict.recommendedScheme;
             return (
-              <li key={id}>
+              <li key={id} className="verdict-bar" data-best={isBest || undefined}>
                 <span className="verdict-bar-label">
                   {schemeLabel(id, locale)}
-                  {id === verdict.recommendedScheme && (
-                    <span className="verdict-badge verdict-badge-ok"> {s.recommendedTag}</span>
-                  )}
+                  {isBest && <BestBadge label={s.recommendedTag} />}
                 </span>
                 <span className="verdict-bar-track" aria-hidden="true">
                   <span
@@ -190,9 +259,15 @@ export function VerdictDashboard() {
             <thead>
               <tr>
                 <th scope="col">{s.colMeasure}</th>
-                <th scope="col">{s.schemeNormal}</th>
-                <th scope="col">{s.schemeCap}</th>
-                <th scope="col">{s.schemeFlat}</th>
+                {SCHEME_ORDER.map((id) => {
+                  const isBest = id === verdict.recommendedScheme;
+                  return (
+                    <th key={id} scope="col" data-best={isBest || undefined}>
+                      {schemeShort[id]}
+                      {isBest && <BestBadge label={s.recommendedTag} />}
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
@@ -200,7 +275,9 @@ export function VerdictDashboard() {
                 <tr key={r.label}>
                   <th scope="row">{r.label}</th>
                   {SCHEME_ORDER.map((id) => (
-                    <td key={id}>{formatThb(r.value(id))}</td>
+                    <td key={id} data-best={id === verdict.recommendedScheme || undefined}>
+                      {formatThb(r.value(id))}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -244,44 +321,88 @@ export function VerdictDashboard() {
 
 // ---------------------------------------------------------------------------
 
+/** localStorage key for the Pao Tang 4-step checklist (indices of ticked steps). */
+export const CHECKLIST_STORAGE_KEY = "bkk-fare-advisor:pao-tang-steps:v1";
+
+/** Read ticked steps; any storage failure (private mode, disabled, bad JSON) yields an empty set. */
+function readChecklist(total: number): ReadonlySet<number> {
+  try {
+    const raw = globalThis.localStorage?.getItem(CHECKLIST_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(
+      parsed.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < total),
+    );
+  } catch {
+    return new Set();
+  }
+}
+
+function writeChecklist(done: ReadonlySet<number>): void {
+  try {
+    globalThis.localStorage?.setItem(
+      CHECKLIST_STORAGE_KEY,
+      JSON.stringify([...done].sort((a, b) => a - b)),
+    );
+  } catch {
+    // Storage full / blocked: the checklist still works for this visit.
+  }
+}
+
 export function PolicyChecklist() {
   const uid = useId();
   const locale = useAdvisorStore((s) => s.locale);
   const cardType = useAdvisorStore((s) => s.profile.cardType);
   const s = getStrings(locale);
-  const [checked, setChecked] = useState<ReadonlySet<number>>(new Set());
+  const total = s.checklistItems.length;
+  const [checked, setChecked] = useState<ReadonlySet<number>>(() => readChecklist(total));
 
-  const toggle = (i: number) =>
-    setChecked((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
+  const toggle = (i: number) => {
+    const next = new Set(checked);
+    if (next.has(i)) next.delete(i);
+    else next.add(i);
+    setChecked(next);
+    writeChecklist(next);
+  };
 
   return (
-    <section className="advisor-card verdict-checklist" aria-label={s.checklistAria}>
-      <h3>{s.checklistTitle}</h3>
+    <section className="advisor-card verdict-checklist" aria-labelledby={`${uid}-title`}>
+      <div>
+        <h3 id={`${uid}-title`}>{s.checklistTitle}</h3>
+        <p className="verdict-muted">{s.checklistIntro}</p>
+      </div>
       {!isCardEligible(cardType) && (
         <p className="verdict-badge verdict-badge-warn" role="status">
           {s.checklistCardNotReady}
         </p>
       )}
-      <ul>
-        {s.checklistItems.map((item, i) => (
-          <li key={i}>
-            <label htmlFor={`${uid}-${i}`}>
+      <ol className="verdict-steps">
+        {s.checklistItems.map((item, i) => {
+          const id = `${uid}-${i}`;
+          const done = checked.has(i);
+          return (
+            <li key={i} className="verdict-step-item" data-done={done || undefined}>
               <input
-                id={`${uid}-${i}`}
+                id={id}
                 type="checkbox"
-                checked={checked.has(i)}
+                checked={done}
+                aria-describedby={`${id}-detail`}
                 onChange={() => toggle(i)}
               />
-              <span>{item}</span>
-            </label>
-          </li>
-        ))}
-      </ul>
+              <label htmlFor={id}>
+                <span className="verdict-step-n">{i + 1}.</span> {item.title}
+              </label>
+              <p id={`${id}-detail`} className="verdict-step-detail">
+                {item.detail}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="verdict-progress" aria-live="polite" data-complete={checked.size >= total || undefined}>
+        {s.checklistProgress(checked.size, total)}
+      </p>
     </section>
   );
 }

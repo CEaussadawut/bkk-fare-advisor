@@ -219,20 +219,6 @@
   margin: 0.25rem 0;
 }
 
-.verdict-checklist ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.verdict-checklist label {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  min-height: 2.5rem;
-}
 
 @container (min-width: 40rem) {
   .verdict-bars li {
@@ -297,9 +283,228 @@
   color: var(--text-secondary);
 }
 
+
+
+/* ---- Wave 2: step cue, winner highlight, tabular Baht */
+.verdict-step {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.verdict-step-num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: #fff;
+  font-size: var(--text-xs);
+}
+
+.verdict-savings,
+.verdict-cash,
+.verdict-bar-value,
+.verdict-table,
+.verdict-route-meta,
+.verdict-progress {
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict-badge-best {
+  margin-inline-start: 0.4rem;
+  background: var(--savings-bg);
+  color: var(--savings-text);
+  border: 1px solid var(--savings-border);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.verdict-bar {
+  padding: 0.4rem 0.5rem;
+  margin-inline: -0.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+}
+
+.verdict-bar[data-best] {
+  background: var(--savings-bg);
+  border-color: var(--savings-border);
+}
+
+.verdict-bar[data-best] .verdict-bar-label,
+.verdict-bar[data-best] .verdict-bar-value {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.verdict-bar-value {
+  text-align: end;
+}
+
+.verdict-table th[data-best],
+.verdict-table td[data-best] {
+  background: var(--savings-bg);
+  font-weight: 700;
+}
+
+.verdict-table thead th[data-best] {
+  border-block-start: 3px solid var(--savings-text);
+}
+
+.verdict-table thead th {
+  vertical-align: bottom;
+}
+
+.verdict-table thead th[data-best] .verdict-badge-best {
+  display: table;
+  margin: 0.25rem 0 0 auto;
+}
+
+/* ---- Wave 2: route switcher chips */
+.verdict-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 0.6rem;
+}
+
+.verdict-route {
+  font: inherit;
+  cursor: pointer;
+  flex: 1 1 10rem;
+  min-height: 2.75rem;
+  display: grid;
+  gap: 0.1rem;
+  text-align: start;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.verdict-route-name {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.verdict-route-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.verdict-route[aria-pressed="true"] {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+
+.verdict-route[aria-pressed="true"] .verdict-route-meta {
+  color: #e6fffb;
+}
+
+.verdict-route:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---- Wave 2: 4-step Pao Tang guide (persistent checklist) */
+.verdict-checklist .verdict-muted {
+  margin-block-start: -0.2rem;
+}
+
+.verdict-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.verdict-step-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.65rem;
+  row-gap: 0.15rem;
+  align-items: start;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.verdict-step-item[data-done] {
+  background: var(--savings-bg);
+  border-color: var(--savings-border);
+}
+
+.verdict-step-item input {
+  margin: 0.2rem 0 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--brand-primary);
+}
+
+.verdict-step-item label {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 1.5rem;
+}
+
+.verdict-step-n {
+  color: var(--brand-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict-step-detail {
+  grid-column: 2;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.verdict-progress {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.verdict-progress[data-complete] {
+  color: var(--savings-text);
+}
+
+/* Small phones (≈390px): keep the 4-column table readable without horizontal scroll */
+@container (max-width: 26rem) {
+  .verdict-table th,
+  .verdict-table td {
+    padding: 0.45rem 0.35rem;
+  }
+
+  .verdict-table {
+    font-size: var(--text-xs);
+  }
+
+  .verdict-hero {
+    padding: 0.9rem 1rem;
+  }
+}
+
 @media (pointer: coarse) {
   .verdict-zone,
-  .verdict-checklist label {
+  .verdict-route,
+  .verdict-step-item label {
     min-height: 44px;
+  }
+
+  .verdict-step-item input {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
   }
 }
