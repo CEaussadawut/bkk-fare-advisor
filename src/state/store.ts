@@ -1,110 +1,145 @@
 /**
- * STUB BARREL — Replaced by Worker 3 (src/state/store.ts).
+ * Advisor store (Zustand). Thai is the default locale.
+ * Every profile mutation re-runs `evaluateProfile` so `verdict` is always in sync.
  */
 
 import { create } from "zustand";
 import { DEFAULT_PROFILE, PRESET_PROFILES } from "../contracts/defaults";
-import type { AdvisorState, CommuterProfile, Locale, TripPattern } from "../contracts/types";
+import type {
+  AdvisorState,
+  CommuterProfile,
+  TripPattern,
+} from "../contracts/types";
 import { evaluateProfile, NETWORK } from "../engine";
 
-export const useAdvisorStore = create<AdvisorState>((set, get) => ({
-  locale: "th",
-  profile: structuredClone(DEFAULT_PROFILE),
-  verdict: evaluateProfile(DEFAULT_PROFILE, NETWORK),
-  highlightedZone: "all",
-  layoutMode: "schematic",
-  mapPickTarget: null,
-  activeTripId: DEFAULT_PROFILE.trips[0]?.id ?? "trip-1",
-  faqOpen: false,
-  shareModalOpen: false,
+let tripCounter = 0;
+const newTripId = () => `trip-${Date.now().toString(36)}-${++tripCounter}`;
 
-  setLocale: (locale: Locale) => set({ locale }),
-  applyPreset: (presetId: string) => {
+const clampDays = (n: number) => Math.min(7, Math.max(1, Math.round(n) || 1));
+
+function withProfile(profile: CommuterProfile) {
+  return { profile, verdict: evaluateProfile(profile, NETWORK) };
+}
+
+function mapTrips(
+  profile: CommuterProfile,
+  tripId: string,
+  fn: (t: TripPattern) => TripPattern,
+): CommuterProfile {
+  return { ...profile, trips: profile.trips.map((t) => (t.id === tripId ? fn(t) : t)) };
+}
+
+function initialState() {
+  const profile = structuredClone(DEFAULT_PROFILE);
+  return {
+    locale: "th" as const,
+    ...withProfile(profile),
+    highlightedZone: "all" as const,
+    layoutMode: "schematic" as const,
+    mapPickTarget: null,
+    activeTripId: profile.trips[0]?.id ?? "",
+    faqOpen: false,
+    shareModalOpen: false,
+  };
+}
+
+export const useAdvisorStore = create<AdvisorState>((set, get) => ({
+  ...initialState(),
+
+  setLocale: (locale) => set({ locale }),
+
+  applyPreset: (presetId) => {
     const preset = PRESET_PROFILES.find((p) => p.id === presetId);
     if (!preset) return;
     const next = structuredClone(preset.profile);
-    set({
-      profile: next,
-      verdict: evaluateProfile(next, NETWORK),
-      activeTripId: next.trips[0]?.id ?? "",
-    });
+    set({ ...withProfile(next), activeTripId: next.trips[0]?.id ?? "", mapPickTarget: null });
   },
-  loadProfile: (profile: CommuterProfile, locale?: Locale) => {
+
+  loadProfile: (profile, locale) => {
     const next = structuredClone(profile);
     set((s) => ({
       locale: locale ?? s.locale,
-      profile: next,
-      verdict: evaluateProfile(next, NETWORK),
+      ...withProfile(next),
       activeTripId: next.trips[0]?.id ?? "",
+      mapPickTarget: null,
     }));
   },
-  setPassengerType: (passengerType) => {
-    const next = { ...get().profile, passengerType };
-    set({ profile: next, verdict: evaluateProfile(next, NETWORK) });
-  },
-  setCardType: (cardType) => {
-    const next = { ...get().profile, cardType };
-    set({ profile: next, verdict: evaluateProfile(next, NETWORK) });
-  },
+
+  setPassengerType: (passengerType) =>
+    set(withProfile({ ...get().profile, passengerType })),
+
+  setCardType: (cardType) => set(withProfile({ ...get().profile, cardType })),
+
   setActiveTripId: (activeTripId) => set({ activeTripId }),
+
   addTrip: () => {
-    const trips = get().profile.trips;
-    const id = `trip-${Date.now()}`;
-    const nextTrip: TripPattern = {
-      id,
-      originId: "N8",
-      destinationId: "E4",
+    const { profile } = get();
+    const last = profile.trips[profile.trips.length - 1];
+    const trip: TripPattern = {
+      id: newTripId(),
+      originId: last?.originId ?? "N8",
+      destinationId: last?.destinationId ?? "E4",
       roundTrip: true,
-      daysPerWeek: 5,
+      daysPerWeek: 2,
     };
-    const next = { ...get().profile, trips: [...trips, nextTrip] };
-    set({ profile: next, verdict: evaluateProfile(next, NETWORK), activeTripId: id });
+    set({ ...withProfile({ ...profile, trips: [...profile.trips, trip] }), activeTripId: trip.id });
   },
+
   updateTrip: (tripId, patch) => {
-    const next = {
-      ...get().profile,
-      trips: get().profile.trips.map((t) => (t.id === tripId ? { ...t, ...patch } : t)),
-    };
-    set({ profile: next, verdict: evaluateProfile(next, NETWORK) });
+    const stationChanged = "originId" in patch || "destinationId" in patch;
+    const safe: Partial<TripPattern> = { ...patch };
+    if (safe.daysPerWeek !== undefined) safe.daysPerWeek = clampDays(safe.daysPerWeek);
+    set(
+      withProfile(
+        mapTrips(get().profile, tripId, (t) => ({
+          ...t,
+          ...safe,
+          // A different station pair invalidates a previously chosen route.
+          ...(stationChanged && !("selectedRouteIndex" in patch) ? { selectedRouteIndex: undefined } : {}),
+        })),
+      ),
+    );
   },
+
   removeTrip: (tripId) => {
-    const remaining = get().profile.trips.filter((t) => t.id !== tripId);
-    if (remaining.length === 0) return;
-    const next = { ...get().profile, trips: remaining };
+    const { profile, activeTripId } = get();
+    const remaining = profile.trips.filter((t) => t.id !== tripId);
+    if (remaining.length === 0 || remaining.length === profile.trips.length) return;
     set({
-      profile: next,
-      verdict: evaluateProfile(next, NETWORK),
-      activeTripId: remaining[0].id,
+      ...withProfile({ ...profile, trips: remaining }),
+      activeTripId: remaining.some((t) => t.id === activeTripId) ? activeTripId : remaining[0].id,
     });
   },
+
   duplicateTrip: (tripId) => {
-    const src = get().profile.trips.find((t) => t.id === tripId);
+    const { profile } = get();
+    const src = profile.trips.find((t) => t.id === tripId);
     if (!src) return;
-    const copy = { ...src, id: `trip-${Date.now()}` };
-    const next = { ...get().profile, trips: [...get().profile.trips, copy] };
-    set({ profile: next, verdict: evaluateProfile(next, NETWORK), activeTripId: copy.id });
+    const copy: TripPattern = { ...src, id: newTripId() };
+    set({ ...withProfile({ ...profile, trips: [...profile.trips, copy] }), activeTripId: copy.id });
   },
-  swapTripStations: (tripId) => {
-    const next = {
-      ...get().profile,
-      trips: get().profile.trips.map((t) =>
-        t.id === tripId ? { ...t, originId: t.destinationId, destinationId: t.originId } : t,
+
+  swapTripStations: (tripId) =>
+    set(
+      withProfile(
+        mapTrips(get().profile, tripId, (t) => ({
+          ...t,
+          originId: t.destinationId,
+          destinationId: t.originId,
+          selectedRouteIndex: undefined,
+        })),
       ),
-    };
-    set({ profile: next, verdict: evaluateProfile(next, NETWORK) });
-  },
-  selectRouteForTrip: (tripId, routeIndex) => {
-    const next = {
-      ...get().profile,
-      trips: get().profile.trips.map((t) =>
-        t.id === tripId ? { ...t, selectedRouteIndex: routeIndex } : t,
-      ),
-    };
-    set({ profile: next, verdict: evaluateProfile(next, NETWORK) });
-  },
+    ),
+
+  selectRouteForTrip: (tripId, routeIndex) =>
+    set(
+      withProfile(mapTrips(get().profile, tripId, (t) => ({ ...t, selectedRouteIndex: routeIndex }))),
+    ),
+
   setHighlightedZone: (highlightedZone) => set({ highlightedZone }),
   setLayoutMode: (layoutMode) => set({ layoutMode }),
   setMapPickTarget: (mapPickTarget) => set({ mapPickTarget }),
+
   pickStationFromMap: (stationId) => {
     const target = get().mapPickTarget;
     if (!target) return;
@@ -112,17 +147,11 @@ export const useAdvisorStore = create<AdvisorState>((set, get) => ({
       target.tripId,
       target.field === "origin" ? { originId: stationId } : { destinationId: stationId },
     );
-    set({ mapPickTarget: null });
+    set({ mapPickTarget: null, activeTripId: target.tripId });
   },
+
   setFaqOpen: (faqOpen) => set({ faqOpen }),
   setShareModalOpen: (shareModalOpen) => set({ shareModalOpen }),
-  resetToDefault: () => {
-    const next = structuredClone(DEFAULT_PROFILE);
-    set({
-      profile: next,
-      verdict: evaluateProfile(next, NETWORK),
-      activeTripId: next.trips[0]?.id ?? "",
-      mapPickTarget: null,
-    });
-  },
+
+  resetToDefault: () => set({ ...initialState(), locale: get().locale }),
 }));
