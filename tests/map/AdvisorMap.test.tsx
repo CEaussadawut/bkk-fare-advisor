@@ -1,8 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import network from "../../src/data/network.json";
 import type { AdvisorMapProps, ComputedRoute, NetworkData } from "../../src/contracts/types";
 import { AdvisorMap } from "../../src/components/map";
+import { buildLayouts, VIEW } from "../../src/map";
 
 const net = network as unknown as NetworkData;
 
@@ -120,7 +121,9 @@ describe("AdvisorMap", () => {
     const { container } = renderMap();
     fireEvent.click(container.querySelector('[data-station-id="E4"]')!);
     const chip = screen.getByTestId("interchange-chip");
-    expect(chip.textContent).toContain("จุดเปลี่ยนสายฟรีค่าแรกเข้า — แตะเปลี่ยนสายภายใน 30 นาที (เดินประมาณ 3 นาที)");
+    expect(chip.textContent).toContain(
+      "จุดเปลี่ยนสายฟรีค่าแรกเข้า — แตะเปลี่ยนสายภายใน 30 นาที (เดินประมาณ 3 นาที)",
+    );
     expect(chip.textContent).not.toMatch(/BTSC|BEM|EBM/);
   });
 
@@ -130,5 +133,111 @@ describe("AdvisorMap", () => {
     expect(screen.getByRole("button", { name: "ซูมออก" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "ซูมเข้า" }));
     fireEvent.click(screen.getByRole("button", { name: "ดูทั้งแผนผัง" }));
+  });
+});
+
+function camera(c: HTMLElement) {
+  const tr = c.querySelector("[data-map-camera]")!.getAttribute("transform")!;
+  const m = /translate\(([-\d.e]+) ([-\d.e]+)\) scale\(([-\d.e]+)\)/.exec(tr)!;
+  return { x: Number(m[1]), y: Number(m[2]), k: Number(m[3]) };
+}
+
+function stubReducedMotion(reduce: boolean) {
+  vi.stubGlobal(
+    "matchMedia",
+    (q: string) =>
+      ({
+        matches: reduce && q.includes("reduce"),
+        media: q,
+        addEventListener() {},
+        removeEventListener() {},
+      }) as unknown as MediaQueryList,
+  );
+}
+
+describe("AdvisorMap — ซูมดูเส้นทางของฉัน & transfer highlight", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const pos = buildLayouts(net.stations).schematic;
+
+  it("hides the focus button when there is no route", () => {
+    renderMap();
+    expect(screen.queryByRole("button", { name: /ซูมดูเส้นทางของฉัน/ })).toBeNull();
+  });
+
+  it("hides the focus button while the user is picking a station", () => {
+    renderMap({ activeRoute: route, pickTarget: "origin", onPickStation: vi.fn() });
+    expect(screen.queryByRole("button", { name: /ซูมดูเส้นทางของฉัน/ })).toBeNull();
+  });
+
+  it("frames the whole journey instantly when reduced motion is preferred", () => {
+    stubReducedMotion(true);
+    const { container } = renderMap({
+      activeRoute: route,
+      selectedOriginId: "BL22",
+      selectedDestinationId: "BL20",
+    });
+    expect(camera(container)).toEqual({ x: 0, y: 0, k: 1 });
+    fireEvent.click(screen.getByRole("button", { name: /ซูมดูเส้นทางของฉัน/ }));
+    const cam = camera(container);
+    expect(cam.k).toBeGreaterThan(1.5);
+    for (const id of [...route.stationPath, "A6"]) {
+      const p = pos.get(id)!;
+      const sx = cam.x + p.x * cam.k;
+      const sy = cam.y + p.y * cam.k;
+      expect(sx).toBeGreaterThan(0);
+      expect(sx).toBeLessThan(VIEW.width);
+      expect(sy).toBeGreaterThan(0);
+      expect(sy).toBeLessThan(VIEW.height);
+    }
+    // "ดูทั้งแผนผัง" goes back to the whole map
+    fireEvent.click(screen.getByRole("button", { name: "ดูทั้งแผนผัง" }));
+    expect(camera(container)).toEqual({ x: 0, y: 0, k: 1 });
+  });
+
+  it("glides smoothly to the route when motion is allowed", async () => {
+    stubReducedMotion(false);
+    const { container } = renderMap({ activeRoute: route });
+    fireEvent.click(screen.getByRole("button", { name: /ซูมดูเส้นทางของฉัน/ }));
+    await waitFor(() => expect(camera(container).k).toBeGreaterThan(1.5), { timeout: 2000 });
+  });
+
+  it("uses the English label in EN mode", () => {
+    renderMap({ activeRoute: route, locale: "en" });
+    expect(screen.getByRole("button", { name: /Focus route/ })).toBeTruthy();
+  });
+
+  it("rings the route's transfer stations and shows a walking badge on tap", () => {
+    const { container } = renderMap({ activeRoute: route });
+    expect(container.querySelector('[data-transfer-ring="BL21"]')).toBeTruthy();
+    expect(container.querySelector('[data-transfer-ring="A6"]')).toBeTruthy();
+    expect(container.querySelectorAll("[data-transfer-ring]")).toHaveLength(2);
+    expect(screen.queryByTestId("walk-badge")).toBeNull();
+    const station = container.querySelector('[data-station-id="BL21"]')!;
+    expect(station.getAttribute("aria-label")).toContain("เดิน 8 นาที");
+    fireEvent.click(station);
+    expect(screen.getByTestId("walk-badge").textContent).toContain("เดิน 8 นาที");
+  });
+
+  it("shows the walking badge on mouse hover and hides it on leave", () => {
+    const { container } = renderMap({ activeRoute: route });
+    const station = container.querySelector('[data-station-id="A6"]')!;
+    fireEvent.pointerEnter(station);
+    expect(screen.getByTestId("walk-badge").textContent).toContain("เดิน 8 นาที");
+    fireEvent.pointerLeave(station);
+    expect(screen.queryByTestId("walk-badge")).toBeNull();
+  });
+
+  it("always labels origin, destination and transfer stations without overlap", () => {
+    const { container } = renderMap({
+      activeRoute: route,
+      selectedOriginId: "BL22",
+      selectedDestinationId: "BL20",
+    });
+    for (const id of ["BL22", "BL20", "BL21", "A6"]) {
+      expect(container.querySelector(`[data-station-id="${id}"] .map-label`)).toBeTruthy();
+    }
+    expect(container.querySelector('[data-station-id="BL22"] .map-label')!.textContent).toBe(
+      "สุขุมวิท",
+    );
   });
 });

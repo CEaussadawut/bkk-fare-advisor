@@ -3,6 +3,7 @@ import network from "../../src/data/network.json";
 import type { NetworkData } from "../../src/contracts/types";
 import {
   POPULAR_STATION_IDS,
+  SHOW_ALL_LABELS_ZOOM,
   VIEW,
   buildLayouts,
   positionAt,
@@ -15,18 +16,21 @@ const net = network as unknown as NetworkData;
 describe("buildLayouts", () => {
   const layouts = buildLayouts(net.stations);
 
-  it.each(["schematic", "geographic"] as const)("keeps all 194 stations inside VIEW (%s)", (mode) => {
-    expect(net.stations).toHaveLength(194);
-    expect(layouts[mode].size).toBe(194);
-    for (const p of layouts[mode].values()) {
-      expect(Number.isFinite(p.x)).toBe(true);
-      expect(Number.isFinite(p.y)).toBe(true);
-      expect(p.x).toBeGreaterThanOrEqual(0);
-      expect(p.x).toBeLessThanOrEqual(VIEW.width);
-      expect(p.y).toBeGreaterThanOrEqual(0);
-      expect(p.y).toBeLessThanOrEqual(VIEW.height);
-    }
-  });
+  it.each(["schematic", "geographic"] as const)(
+    "keeps all 194 stations inside VIEW (%s)",
+    (mode) => {
+      expect(net.stations).toHaveLength(194);
+      expect(layouts[mode].size).toBe(194);
+      for (const p of layouts[mode].values()) {
+        expect(Number.isFinite(p.x)).toBe(true);
+        expect(Number.isFinite(p.y)).toBe(true);
+        expect(p.x).toBeGreaterThanOrEqual(0);
+        expect(p.x).toBeLessThanOrEqual(VIEW.width);
+        expect(p.y).toBeGreaterThanOrEqual(0);
+        expect(p.y).toBeLessThanOrEqual(VIEW.height);
+      }
+    },
+  );
 
   it("positionAt eases between the two layouts", () => {
     const id = "N8";
@@ -76,7 +80,12 @@ describe("visibleLabelIds", () => {
     expect(set.has("CEN")).toBe(true);
     expect(set.size).toBeLessThan(net.stations.length);
   });
-  it("reveals every label at zoom >= 1.6", () => {
-    expect(visibleLabelIds({ ...base, zoom: 1.6 }).size).toBe(194);
+  it("adds ordinary stations from SHOW_ALL_LABELS_ZOOM and nearly all when fully zoomed", () => {
+    const at1 = visibleLabelIds({ ...base, zoom: 1 });
+    const mid = visibleLabelIds({ ...base, zoom: SHOW_ALL_LABELS_ZOOM });
+    const max = visibleLabelIds({ ...base, zoom: 6 });
+    expect(mid.size).toBeGreaterThan(at1.size * 3);
+    expect(max.size).toBeGreaterThan(mid.size);
+    expect(max.size).toBeGreaterThan(net.stations.length * 0.9);
   });
 });
