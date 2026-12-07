@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { runFare } from "../../src/engine/fares";
-import { getNormalFareTableSummary } from "../../src/engine";
+import { findRoutes, getNormalFareTableSummary } from "../../src/engine";
 import type { ColorGroup, LineId, RouteLeg } from "../../src/contracts/types";
 
 function leg(lineId: LineId, colorGroup: ColorGroup, stationIds: string[]): RouteLeg {
@@ -93,6 +93,92 @@ describe("normal fare tables", () => {
 
   it("zero stops cost nothing", () => {
     expect(runFare([])).toBe(0);
+  });
+});
+
+describe("MRT Blue loop around Tha Phra (real routes)", () => {
+  const only = (a: string, b: string) => {
+    const r = findRoutes(a, b)[0];
+    expect(r.legs.map((l) => l.lineId)).toEqual(["BLUE"]);
+    expect(r.transfers).toHaveLength(0);
+    return r;
+  };
+
+  it("BL32 Itsaraphap -> BL38 Lak Song goes the short way through Tha Phra (6 stops, 29 THB)", () => {
+    const r = only("BL32", "BL38");
+    expect(r.stationPath).toEqual(["BL32", "BL01", "BL34", "BL35", "BL36", "BL37", "BL38"]);
+    expect(r.totalStops).toBe(6);
+    expect(r.normalFareOneWayThb).toBe(29);
+    expect(r.cap17To45OneWayThb).toBe(29);
+  });
+
+  it("is symmetric: BL38 -> BL32 is the same 6 stops in reverse", () => {
+    const r = only("BL38", "BL32");
+    expect(r.stationPath).toEqual(["BL38", "BL37", "BL36", "BL35", "BL34", "BL01", "BL32"]);
+    expect(r.normalFareOneWayThb).toBe(29);
+  });
+
+  it("BL01 Tha Phra -> BL32 Itsaraphap is one stop, not the long way round the loop", () => {
+    const r = only("BL01", "BL32");
+    expect(r.stationPath).toEqual(["BL01", "BL32"]);
+    expect(r.normalFareOneWayThb).toBe(17);
+  });
+
+  it("BL32 -> BL02 picks the 2-stop side via Tha Phra instead of 30 stops round the loop", () => {
+    const r = only("BL32", "BL02");
+    expect(r.stationPath).toEqual(["BL32", "BL01", "BL02"]);
+    expect(r.normalFareOneWayThb).toBe(20);
+  });
+
+  it("riding across the junction never counts as a change of train or a second boarding fee", () => {
+    const r = only("BL31", "BL36");
+    expect(r.stationPath).toContain("BL01");
+    expect(r.totalStops).toBe(5);
+    expect(r.normalFareOneWayThb).toBe(27);
+  });
+});
+
+describe("BTS Green core / extension boundaries (real routes)", () => {
+  const green = (a: string, b: string) => {
+    const r = findRoutes(a, b)[0];
+    expect(r.legs.every((l) => l.colorGroup === "green")).toBe(true);
+    expect(r.transfers).toHaveLength(0);
+    return r;
+  };
+
+  it("N24 -> N9 is extension-only: 15 stops at +3 each, capped at 45 THB", () => {
+    const r = green("N24", "N9");
+    expect(r.totalStops).toBe(15);
+    expect(r.normalFareOneWayThb).toBe(45);
+    expect(r.cap17To45OneWayThb).toBe(45);
+  });
+
+  it("CEN -> N24 crosses core + extension: 43 + 45 is held to the 65 THB maximum", () => {
+    const r = green("CEN", "N24");
+    expect(r.totalStops).toBe(23); // there is no N6 station on the line
+    expect(r.normalFareOneWayThb).toBe(65);
+    expect(r.cap17To45OneWayThb).toBe(45);
+  });
+
+  it("E4 -> E15 crosses core + extension at On Nut: 35 (5 core hops) + 30 surcharge = 65 THB", () => {
+    const r = green("E4", "E15");
+    expect(r.totalStops).toBe(11);
+    expect(r.normalFareOneWayThb).toBe(35 + 30);
+    expect(r.cap17To45OneWayThb).toBe(45);
+  });
+
+  it("S7 -> S12 is extension-only on Silom: 17 + 3 x 4 = 29 THB", () => {
+    const r = green("S7", "S12");
+    expect(r.legs.map((l) => l.lineId)).toEqual(["SILOM"]);
+    expect(r.totalStops).toBe(5);
+    expect(r.normalFareOneWayThb).toBe(29);
+    expect(r.cap17To45OneWayThb).toBe(29);
+  });
+
+  it("the last core stop and first extension stop are priced on the right side", () => {
+    expect(green("N7", "N8").normalFareOneWayThb).toBe(17); // core only
+    expect(green("N9", "N10").normalFareOneWayThb).toBe(17); // extension only
+    expect(green("E9", "E10").normalFareOneWayThb).toBe(17 + 15); // 1 core station + 1 extension
   });
 });
 
