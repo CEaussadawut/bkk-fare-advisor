@@ -28,9 +28,9 @@ describe("findRoutes connectivity", () => {
     const r = first("PP02", "BL22");
     expect(r.legs.map((l) => l.lineId)).toEqual(["PURPLE", "BLUE"]);
     expect(r.transfers[0].transferType).toBe("PAID_MULTI");
-    expect(r.normalFareOneWayThb).toBe(71);
+    expect(r.normalFareOneWayThb).toBe(70);
     expect(r.flat40DayPurpleRedNormalOneWayThb).toBe(42);
-    expect(r.flat40DayNonEligibleExtraOneWayThb).toBe(29);
+    expect(r.flat40DayNonEligibleExtraOneWayThb).toBe(28);
     expect(r.hasPurpleOrRedSegment).toBe(true);
     expect(r.isPurePurpleOrRed).toBe(false);
   });
@@ -44,10 +44,10 @@ describe("findRoutes connectivity", () => {
     expect(red.legs[0].lineId).toBe("DARKRED");
   });
 
-  it("S7 -> G3 rides the Gold Line for a flat 16 THB", () => {
+  it("S7 -> G3 rides the Gold Line for a flat 17 THB", () => {
     const r = first("S7", "G3");
     expect(r.legs.map((l) => l.lineId)).toEqual(["GOLD"]);
-    expect(r.normalFareOneWayThb).toBe(16);
+    expect(r.normalFareOneWayThb).toBe(17);
   });
 
   it("N9 -> BL14 is a walking interchange with no train ride", () => {
@@ -136,7 +136,7 @@ describe("findRoutes alternatives", () => {
     expect(best.transfers.map((t) => [t.fromStationId, t.toStationId])).toEqual([
       ["PP16", "BL10"], ["BL22", "E4"],
     ]);
-    expect(best.normalFareOneWayThb).toBe(71);
+    expect(best.normalFareOneWayThb).toBe(70);
     // Purple + Red + Blue + BTS or Purple + Pink + BTS are slower, pricier and need more
     // changes, so they are not offered as a "fewest changes" or "lowest fare" option.
     for (const alt of routes.slice(1)) {

@@ -38,9 +38,10 @@ function greenFare(stationIds: readonly string[]): number {
   const g = T.green;
   if (unique.size < 2) return 0;
   if (ext === 0) return g.coreByHops[Math.min(core - 1, g.coreByHops.length - 1)];
-  if (core === 0) return steppedFare(g.extensionOnly, ext - 1);
-  const coreFare = g.coreByHops[Math.min(Math.max(0, core - 1), g.coreByHops.length - 1)];
-  const extFare = steppedFare(g.extensionSurcharge, ext);
+  // Extension-only or single-hop across the core boundary (e.g. E9->E10, N8->N9) uses BMA distance table.
+  if (core <= 1) return tableFare(g.extensionByStops, unique.size - 1);
+  const coreFare = g.coreByHops[Math.min(core - 1, g.coreByHops.length - 1)];
+  const extFare = tableFare(g.extensionByStops, ext);
   return Math.min(coreFare + extFare, g.coreAndExtensionMaxThb);
 }
 

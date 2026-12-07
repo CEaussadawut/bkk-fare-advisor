@@ -53,7 +53,14 @@ Paste:
 
 ---
 
-## Wave 2: Orchestrator Review, Merge & Integration (Back in Antigravity)
+## Wave 2+: Orchestrator Review, Merge & Auto-Detection Watcher
+
+**Mandatory rule when launching visible interactive CLI windows (`ptyxis`):**
+Interactive terminal windows do not notify Antigravity on exit the way `claude -p` does. Always start the zero-polling Linux `inotify` watcher in the background alongside visible windows so Antigravity wakes up the exact second all 4 branches commit with clean worktrees:
+```bash
+python3 orchestration/watch-wave-commits.py <BASE_SHA> feat/w1-fare-engine feat/w2-interactive-map feat/w3-planner-verdict feat/w4-share-deploy
+```
+
 Once all 4 terminals report green and committed:
 1. Inspect diffs on `feat/w1-fare-engine`, `feat/w2-interactive-map`, `feat/w3-planner-verdict`, `feat/w4-share-deploy` — verify no frozen files were touched.
 2. Merge sequentially into `main`:

@@ -34,11 +34,11 @@ describe("normal fare tables", () => {
     expect(fare(14)).toBe(42);
   });
 
-  it("Purple + Blue through fare waives the second boarding fee and caps at 71", () => {
+  it("Purple + Blue through fare waives the second boarding fee and caps at 70", () => {
     const p = (s: number) => leg("PURPLE", "purple", seq("PP", s));
     const b = (s: number) => leg("BLUE", "blue", seq("BL", s));
     expect(runFare([p(1), b(1)])).toBe(14 + 17 - 14);
-    expect(runFare([p(14), b(12)])).toBe(71);
+    expect(runFare([p(14), b(12)])).toBe(70);
   });
 
   it("BTS Green core-only run uses the core table (17..47)", () => {
@@ -49,9 +49,9 @@ describe("normal fare tables", () => {
     expect(runFare([core(8)])).toBe(47);
   });
 
-  it("BTS Green extension-only run steps +3 per stop, capped at 45", () => {
+  it("BTS Green extension-only run uses the BMA distance table, capped at 45", () => {
     expect(runFare([leg("SILOM", "green", ["S7", "S8"])])).toBe(17);
-    expect(runFare([leg("SILOM", "green", ["S7", "S8", "S9"])])).toBe(20);
+    expect(runFare([leg("SILOM", "green", ["S7", "S8", "S9"])])).toBe(19);
     expect(runFare([leg("SUKHUMVIT", "green", numbered("N", 24, 9))])).toBe(45);
   });
 
@@ -66,9 +66,9 @@ describe("normal fare tables", () => {
     expect(runFare([a, b])).toBe(25); // 3 unique core stations = 2 hops
   });
 
-  it("Gold Line is a flat 16 THB", () => {
-    expect(runFare([leg("GOLD", "gold", ["G1", "G2"])])).toBe(16);
-    expect(runFare([leg("GOLD", "gold", ["G1", "G2", "G3"])])).toBe(16);
+  it("Gold Line is a flat 17 THB (effective Jan 1, 2569)", () => {
+    expect(runFare([leg("GOLD", "gold", ["G1", "G2"])])).toBe(17);
+    expect(runFare([leg("GOLD", "gold", ["G1", "G2", "G3"])])).toBe(17);
   });
 
   it("Yellow and Pink: 15 THB +3 per stop, max 45", () => {
@@ -160,25 +160,25 @@ describe("BTS Green core / extension boundaries (real routes)", () => {
     expect(r.cap17To45OneWayThb).toBe(45);
   });
 
-  it("E4 -> E15 crosses core + extension at On Nut: 35 (5 core hops) + 30 surcharge = 65 THB", () => {
+  it("E4 -> E15 crosses core + extension at On Nut: 35 (5 core hops) + 29 extension = 64 THB", () => {
     const r = green("E4", "E15");
     expect(r.totalStops).toBe(11);
-    expect(r.normalFareOneWayThb).toBe(35 + 30);
+    expect(r.normalFareOneWayThb).toBe(64);
     expect(r.cap17To45OneWayThb).toBe(45);
   });
 
-  it("S7 -> S12 is extension-only on Silom: 17 + 3 x 4 = 29 THB", () => {
+  it("S7 -> S12 is extension-only on Silom (5 stops = 27 THB)", () => {
     const r = green("S7", "S12");
     expect(r.legs.map((l) => l.lineId)).toEqual(["SILOM"]);
     expect(r.totalStops).toBe(5);
-    expect(r.normalFareOneWayThb).toBe(29);
-    expect(r.cap17To45OneWayThb).toBe(29);
+    expect(r.normalFareOneWayThb).toBe(27);
+    expect(r.cap17To45OneWayThb).toBe(27);
   });
 
   it("the last core stop and first extension stop are priced on the right side", () => {
     expect(green("N7", "N8").normalFareOneWayThb).toBe(17); // core only
     expect(green("N9", "N10").normalFareOneWayThb).toBe(17); // extension only
-    expect(green("E9", "E10").normalFareOneWayThb).toBe(17 + 15); // 1 core station + 1 extension
+    expect(green("E9", "E10").normalFareOneWayThb).toBe(17); // 1 stop across On Nut boundary = 17 THB
   });
 });
 
@@ -189,7 +189,8 @@ describe("getNormalFareTableSummary", () => {
     expect(rows).toHaveLength(7);
     const byOp = Object.fromEntries(rows.map((r) => [r.operator, r]));
     expect(byOp.BTSC.maxFareThb).toBe(65);
-    expect(byOp.BTSC_GOLD.minFareThb).toBe(16);
+    expect(byOp.BTSC_GOLD.minFareThb).toBe(17);
+    expect(byOp.BEM.maxFareThb).toBe(70);
     expect(byOp.SRTET.maxFareThb).toBe(42);
     expect(byOp.AERA1.maxFareThb).toBe(45);
     for (const r of rows) expect(r.minFareThb).toBeLessThanOrEqual(r.maxFareThb);

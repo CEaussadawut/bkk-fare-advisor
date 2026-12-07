@@ -30,9 +30,9 @@ describe("preset verdicts", () => {
 
   it("mixed Purple+Blue: flat 40/day is much worse than 17–45 because Blue is full price", () => {
     const v = evaluateProfile(PRESET_PROFILES[4].profile);
-    // 5 days x 2 rides x 45 vs 5 x (40 + 2 x 29)
+    // 5 days x 2 rides x 45 vs 5 x (40 + 2 x 28)
     expect(v.schemes.cap_17_45.weeklyThb).toBe(450);
-    expect(v.schemes.flat_40_day.weeklyThb).toBe(5 * (40 + 2 * 29));
+    expect(v.schemes.flat_40_day.weeklyThb).toBe(5 * (40 + 2 * 28));
     expect(codes(v.ruleChecks)).toContain("OUTSIDE_PURPLE_RED_FULL_PRICE");
   });
 
@@ -221,8 +221,8 @@ describe("personal break-even note", () => {
     const v = evaluateProfile(presetById("mixed-purple-blue"));
     expect(v.recommendedScheme).toBe("cap_17_45");
     const gap = v.schemes.flat_40_day.yearlyThb - v.schemes.cap_17_45.yearlyThb;
-    expect(gap).toBe(2080);
-    expect(v.breakevenNoteTh).toContain("นอกสายสีม่วง/สายสีแดงวันละ 58 บาท");
+    expect(gap).toBe(1560);
+    expect(v.breakevenNoteTh).toContain("นอกสายสีม่วง/สายสีแดงวันละ 56 บาท");
     expect(v.breakevenNoteTh).toContain("ตั้งแต่ 3 เที่ยวต่อวัน");
     expect(v.breakevenNoteTh).toContain("ตอนนี้คุณนั่ง 2 เที่ยวต่อวัน");
     expect(v.breakevenNoteTh).toContain(`ถูกกว่าเหมาจ่ายประมาณ ${baht(gap)} บาท`);
@@ -255,7 +255,7 @@ describe("personal break-even note", () => {
   it("short BTS-only ride: explains when the 17–45 benefit would start to help", () => {
     const v = evaluateProfile(profile([trip({ originId: "S7", destinationId: "S9" })]));
     expect(v.recommendedScheme).toBe("normal");
-    expect(v.breakevenNoteTh).toContain("เที่ยวละ 20 บาท");
+    expect(v.breakevenNoteTh).toContain("เที่ยวละ 19 บาท");
     expect(v.breakevenNoteTh).toContain("แพงเกิน 45 บาท");
   });
 
@@ -307,11 +307,16 @@ describe("evaluateRoute", () => {
   it("returns a breakdown consistent with the route and flags the 3 hour limit", () => {
     const r = findRoutes("PP02", "BL22", NETWORK)[0];
     const b = evaluateRoute(r, "general", "emv_credit_debit");
-    expect(b.oneWayNormalThb).toBe(71);
+    expect(b.oneWayNormalThb).toBe(70);
     expect(b.oneWayCap17To45Thb).toBe(45);
-    expect(b.dailyFlat40DayThb).toBe(40 + 2 * 29);
+    expect(b.dailyFlat40DayThb).toBe(40 + 2 * 28);
     const long = { ...r, exceeds3Hours: true, totalDurationMin: 200 };
     expect(codes(evaluateRoute(long, "general", "emv_credit_debit").warnings)).toContain("TIME_3HR");
+  });
+
+  it("Gold Line senior fare is 9 THB (half of 17 rounded up)", () => {
+    const r = findRoutes("S7", "G3")[0];
+    expect(evaluateRoute(r, "senior", "emv_credit_debit").oneWayNormalThb).toBe(9);
   });
 
   it("adds a blocker for the legacy Rabbit card", () => {

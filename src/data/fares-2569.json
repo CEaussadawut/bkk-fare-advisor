@@ -1,7 +1,7 @@
 {
   "version": "2569",
   "currency": "THB",
-  "note": "Normal (non-subsidy) fare rules for the 8 colour groups / 11 operating lines. Tables are indexed by stops travelled (index = min(stops, length) - 1; 0 stops = 0 THB).",
+  "note": "Verified 2569 normal (non-subsidy) fare rules for the 8 colour groups / 11 operating lines. Tables are indexed by stops travelled (index = min(stops, length) - 1; 0 stops = 0 THB).",
   "tables": {
     "blue": {
       "effective": "2569-07-03",
@@ -19,11 +19,11 @@
     "yellow": { "base": 15, "step": 3, "max": 45, "entryFeeThb": 15 },
     "pink": { "base": 15, "step": 3, "max": 45, "entryFeeThb": 15 },
     "arl": { "base": 15, "step": 5, "max": 45, "entryFeeThb": 15 },
-    "gold": { "flatThb": 16, "entryFeeThb": 16 },
+    "gold": { "effective": "2569-01-01", "flatThb": 17, "entryFeeThb": 17 },
     "green": {
+      "effective": "2568-11-01",
       "coreByHops": [17, 17, 25, 28, 32, 35, 40, 43, 47],
-      "extensionOnly": { "base": 17, "step": 3, "max": 45 },
-      "extensionSurcharge": { "base": 15, "step": 3, "max": 45 },
+      "extensionByStops": [17, 19, 22, 24, 27, 29, 32, 34, 37, 39, 42, 44, 45],
       "coreAndExtensionMaxThb": 65,
       "entryFeeThb": 17
     }
@@ -31,6 +31,6 @@
   "bluePurpleThroughFare": {
     "stationPair": ["PP16", "BL10"],
     "sharedEntryDiscountThb": 14,
-    "maxThb": 71
+    "maxThb": 70
   }
 }

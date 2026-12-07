@@ -26,18 +26,18 @@ export const OPERATOR_NAMES: Record<
 > = {
   BTSC: {
     th: "BTS สายสีเขียว", en: "BTS Green Line", linesTh: "สายสุขุมวิท และสายสีลม",
-    noteTh: "ช่วงในเมืองคิดตามจำนวนสถานี ส่วนต่อขยายคิดเพิ่มสถานีละ 3 บาท นั่งจากชานเมืองเข้าใจกลางเมืองสูงสุด 65 บาท",
-    noteEn: "Core stations priced by stops; extensions add 3 THB per stop. Suburb-to-centre rides cap at 65 THB.",
+    noteTh: "สายหลัก 17–47 บาท ส่วนต่อขยาย 17–45 บาท รวมสูงสุดไม่เกิน 65 บาท",
+    noteEn: "Core line 17–47 THB; extensions 17–45 THB; combined suburb-to-centre rides cap at 65 THB.",
   },
   BTSC_GOLD: {
     th: "สายสีทอง", en: "Gold Line", linesTh: "กรุงธนบุรี – คลองสาน",
-    noteTh: "ราคาเดียว 16 บาทต่อเที่ยว ผ่านประตูแยกจาก BTS สายสีเขียว",
-    noteEn: "Flat 16 THB per ride, separate gate from the BTS Green Line.",
+    noteTh: "ราคาคงที่ 17 บาทตลอดสาย (ปรับราคาตั้งแต่ 1 ม.ค. 2569) ผ่านประตูแยกจากสายสีเขียว",
+    noteEn: "Flat 17 THB per ride (effective Jan 1, 2026), separate gate from the BTS Green Line.",
   },
   BEM: {
     th: "MRT สายสีน้ำเงินและสายสีม่วง", en: "MRT Blue & Purple Lines", linesTh: "สายสีน้ำเงิน และสายสีม่วง",
-    noteTh: "ต่อสายสีม่วง–สายสีน้ำเงินที่เตาปูนโดยไม่ต้องออกจากสถานี ค่าแรกเข้าจะไม่ถูกคิดซ้ำ สูงสุด 71 บาท",
-    noteEn: "Switching Purple ↔ Blue at Tao Poon inside the gates does not charge the entry fee twice (max 71 THB).",
+    noteTh: "ต่อสายสีม่วง–สายสีน้ำเงินที่เตาปูนไม่คิดค่าแรกเข้าซ้ำ สูงสุดไม่เกิน 70 บาท",
+    noteEn: "Switching Purple ↔ Blue at Tao Poon inside the gates waives the second entry fee (max 70 THB).",
   },
   EBM: {
     th: "MRT สายสีเหลือง", en: "MRT Yellow Line", linesTh: "ลาดพร้าว – สำโรง",

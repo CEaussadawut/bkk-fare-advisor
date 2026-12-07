@@ -59,4 +59,4 @@ Run in your worktree and confirm all 3 exit with code 0:
 ```bash
 npm run typecheck && npm test && npm run build
 ```
-Commit your work cleanly on your feature branch (`feat/w<N>-...`) with a clear commit message. Do NOT touch other branches or merge into `main`.
+Commit your work cleanly on your feature branch (`feat/w<N>-...`) with a clear commit message. Leave zero untracked or unstaged files so the orchestrator's `orchestration/watch-wave-commits.py` inotify watcher immediately detects your commit. Do NOT touch other branches or merge into `main`.
