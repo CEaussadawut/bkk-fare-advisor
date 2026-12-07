@@ -1,0 +1,102 @@
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.share-bar__toast {
+  flex-basis: 100%;
+  min-height: 1.4em;
+  margin: 0;
+  font-size: var(--text-sm, 0.9rem);
+  color: var(--brand-primary, #0f766e);
+}
+
+.share-bar .share-btn,
+.share-modal .share-btn {
+  min-height: 44px;
+}
+
+.share-bar__subtle {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary, #475569);
+  text-decoration: underline;
+}
+
+.share-modal {
+  width: min(94vw, 640px);
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  border-radius: 1rem;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+
+.share-modal::backdrop {
+  background: rgb(15 23 42 / 0.55);
+  overscroll-behavior: contain;
+}
+
+.share-modal__body {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem 1.25rem;
+  container-type: inline-size;
+}
+
+.share-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.share-modal__title {
+  margin: 0;
+  font-size: var(--text-lg, 1.2rem);
+}
+
+.share-modal__tabs,
+.share-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.share-modal__tabs .share-btn[aria-pressed="true"] {
+  background: var(--brand-primary, #0f766e);
+  color: #fff;
+  border-color: var(--brand-primary, #0f766e);
+}
+
+.share-modal__canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 0.5rem;
+  background: #f8fafc;
+}
+
+.share-modal__canvas[data-format="portrait"] {
+  aspect-ratio: 1080 / 1350;
+  max-height: 65dvh;
+  width: auto;
+  margin-inline: auto;
+}
+
+.share-modal__canvas[data-format="landscape"] {
+  aspect-ratio: 1200 / 630;
+}
+
+@media (pointer: coarse) {
+  .share-bar .share-btn,
+  .share-modal .share-btn {
+    min-height: 48px;
+    min-width: 44px;
+  }
+}
