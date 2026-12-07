@@ -4,13 +4,13 @@
 
 import type { AdvisorMapProps, StationComboboxProps } from "../../contracts/types";
 
-export function AdvisorMap({ network, layoutMode, locale }: AdvisorMapProps) {
+export function AdvisorMap({ network, locale }: AdvisorMapProps) {
   return (
-    <section className="advisor-card" aria-label={locale === "th" ? "แผนที่โครงข่ายรถไฟฟ้า" : "Transit Map"}>
+    <section className="advisor-card" aria-label={locale === "th" ? "แผนผังรถไฟฟ้า" : "Transit Map"}>
       <p style={{ margin: 0, color: "var(--text-secondary)" }}>
         {locale === "th"
-          ? `แผนที่โครงข่าย (${network.stations.length} สถานี · โหมด ${layoutMode}) — กำลังรอ Worker 2`
-          : `Network map (${network.stations.length} stations · ${layoutMode}) — pending Worker 2`}
+          ? `แผนผังรถไฟฟ้า (${network.stations.length} สถานี ครอบคลุม 8 สาย)`
+          : `Bangkok rail map (${network.stations.length} stations across 8 lines)`}
       </p>
     </section>
   );
@@ -23,7 +23,7 @@ export function StationCombobox({ id, label, value, stations, onChange }: Statio
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
         {stations.map((s) => (
           <option key={s.id} value={s.id}>
-            {s.id} {s.nameTh} ({s.nameEn})
+            {s.nameTh} ({s.nameEn})
           </option>
         ))}
       </select>

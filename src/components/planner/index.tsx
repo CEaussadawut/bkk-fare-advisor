@@ -26,7 +26,7 @@ export function PlannerPanel() {
   return (
     <section className="advisor-card" aria-label={locale === "th" ? "ตั้งค่าการเดินทาง" : "Trip Planner"}>
       <h2 style={{ marginTop: 0 }}>
-        {locale === "th" ? "เส้นทางเดินทางประจำ (Worker 3)" : "Commute Planner (Worker 3)"}
+        {locale === "th" ? "เลือกเส้นทางเดินทางประจำของคุณ" : "Your Daily Commute"}
       </h2>
     </section>
   );

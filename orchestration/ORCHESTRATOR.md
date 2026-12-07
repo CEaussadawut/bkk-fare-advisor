@@ -19,6 +19,8 @@
 
 ## Wave 1: Launch Your 4 Claude Code Accounts in Parallel
 
+> **Default UX Rule:** Thai (`"th"`) is the default language, and all user-facing copy across all 4 workers must use warm, everyday Thai with **zero technical jargon** (see `CLAUDE.md` → *General-Public Thai UX Rules*).
+
 Open 4 separate terminals (one per Claude account) and run:
 
 ### Terminal 1 (Claude Account 1 — Fare & Policy Engine)

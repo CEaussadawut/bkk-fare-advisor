@@ -19,7 +19,7 @@ export function ShareCardModal({ open, onClose, locale }: ShareModalProps) {
   return (
     <dialog open aria-label={locale === "th" ? "การ์ดแชร์ผลคำนวณ" : "Share Card"}>
       <div style={{ padding: "1.25rem" }}>
-        <p>{locale === "th" ? "การ์ดแชร์ผลคำนวณ (Worker 4)" : "Share Card Modal (Worker 4)"}</p>
+        <p>{locale === "th" ? "รูปสรุปผลสำหรับส่งต่อให้เพื่อน" : "Shareable Summary Card"}</p>
         <button type="button" className="advisor-btn" onClick={onClose}>
           {locale === "th" ? "ปิด" : "Close"}
         </button>

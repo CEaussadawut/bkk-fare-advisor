@@ -41,6 +41,19 @@ To guarantee zero merge conflicts across all 4 Claude Code accounts:
 - Use semantic HTML (`<button>`, `<label for>`, `<table>` with `scope`, `aria-live="polite"` for dynamic status messages).
 - Keep all code clean, modular, strictly typed (`strict: true`, `noUnusedLocals`, `noUnusedParameters`), with no external runtime dependencies added to `package.json`.
 
+## General-Public Thai UX Rules (MANDATORY)
+This app is built for **everyday Thai commuters** (students, office workers, seniors, families) — NOT developers or transit engineers:
+- **Thai (`"th"`) is ALWAYS the default language everywhere** (`index.html`, initial store state, map labels, share cards, URL defaults). Keep English only as a quiet `"EN"` switch in the header corner.
+- **Forbidden user-facing jargon → Friendly everyday Thai replacements**:
+  - NEVER show `"EMV Contactless"` alone → use **"บัตรเครดิต/เดบิตแบบแตะจ่าย (มีรูปคลื่น)"** or **"บัตรแตะจ่าย"** (mention `EMV` only in tiny parentheses if needed for card-type clarity, e.g. `"บัตรแมงมุม EMV"`).
+  - NEVER show `"T+3"`, `"Clearing House"`, or `"G-Wallet"` alone → use **"โอนเงินส่วนต่างคืนเข้าแอปฯ เป๋าตังภายใน 3 วันทำการ"**.
+  - NEVER show operator acronyms (`BTSC`, `BEM`, `EBM`, `NBM`, `SRTET`, `AERA1`, `BTSC_GOLD`, `PAID_MULTI`) → always use Thai line names (**"BTS สายสีเขียว"**, **"สายสีทอง"**, **"MRT สายสีน้ำเงิน"**, **"สายสีม่วง"**, **"สายสีเหลือง"**, **"สายสีชมพู"**, **"สายสีแดง"**, **"แอร์พอร์ต เรล ลิงก์"**).
+  - NEVER lead with station codes (`PP02`, `BL22`, `N24`) ahead of Thai station names → show **"ตลาดบางใหญ่"**, **"สุขุมวิท"**, **"คูคต"** prominently first (station codes may appear tiny & muted as helper text and remain searchable).
+  - NEVER show map projection or algorithm jargon (`Schematic`, `Geographic`, `Dijkstra`, `nodes`, `hops`, `strategy`, `heuristic`, `stub`, `Worker`).
+- **Progressive disclosure for everyday commuters**:
+  - Main flow must feel effortless in **3 quick taps**: (1) pick a preset or Origin → Destination, (2) round-trip / days per week + passenger & card type, (3) read clear big verdict & Baht savings.
+  - Hide secondary power-user controls (adding a 2nd trip, ">30 min transfer break" toggle, alternative route strategies) behind a clean collapsible **"ปรับแต่งเพิ่มเติม"** disclosure so general people aren't overwhelmed on first load.
+
 ## Mandatory Verification Gate (Before Reporting Done)
 Run in your worktree and confirm all 3 exit with code 0:
 ```bash

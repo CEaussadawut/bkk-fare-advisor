@@ -114,10 +114,15 @@ Crucial accuracy rule — DO NOT oversimplify this!
 #### Card Readiness & Rule Checks
 - Check `profile.cardType`:
   - `emv_credit_debit`, `mangmoom_emv`, `mrt_emv` -> `emvReady = true`. Emit `EMV_REQUIRED` (`info`) + `CASHBACK_T_PLUS_3` (`info`).
-  - `rabbit_legacy` -> `emvReady = false`. Emit `RABBIT_NOT_ELIGIBLE` (`blocker`) explaining clearly in Thai/English that legacy Rabbit card does NOT support Pao Tang 2570 cashback; must switch to an EMV Contactless card!
+  - `rabbit_legacy` -> `emvReady = false`. Emit `RABBIT_NOT_ELIGIBLE` (`blocker`) explaining clearly in everyday Thai/English that legacy Rabbit card does NOT support Pao Tang 2570 cashback; must switch to a contactless bank card (`บัตรเครดิต/เดบิตแบบแตะจ่าย` or `บัตรแมงมุม/MRT แตะจ่าย`)!
   - `cash_token` -> `emvReady = false`. Emit `EMV_REQUIRED` (`blocker`).
 - Always emit `ONE_SWITCH_PER_YEAR` (`info`) reminding users they can switch schemes once per year if they move home/job.
 - Compute `breakevenNoteTh` / `breakevenNoteEn` (e.g., for `cap_17_45` vs `flat_40_day`, or how many days/week or extra rides/day flip the verdict).
+- **Everyday Thai Copy Rule (MANDATORY)**:
+  - Every user-facing Thai string returned by `evaluateProfile`, `evaluateRoute`, and `getNormalFareTableSummary` (`headlineTh`, `reasonTh`, `breakevenNoteTh`, `RuleCheckItem.titleTh/detailTh`, `SchemeCostSummary.nameTh`, `OperatorFareSummary.nameTh/noteTh`) MUST be written in warm, crystal-clear everyday Thai for general commuters:
+    - NEVER expose operator codes (`BTSC`, `BEM`, `EBM`, `NBM`, `SRTET`, `AERA1`, `BTSC_GOLD`) in Thai text — use Thai line names (e.g. `"BTS สายสีเขียว"`, `"สายสีทอง"`, `"MRT สายสีน้ำเงิน"`, `"สายสีม่วง"`, `"สายสีเหลือง"`, `"สายสีชมพู"`, `"สายสีแดง"`, `"แอร์พอร์ต เรล ลิงก์"`).
+    - NEVER use `"T+3"`, `"Clearing House"`, or `"G-Wallet"` alone — write `"โอนเงินส่วนต่างคืนเข้าแอปฯ เป๋าตังภายใน 3 วันทำการ"`.
+    - Refer to EMV cards plainly as `"บัตรเครดิต/เดบิตแบบแตะจ่าย (มีรูปคลื่น)"` / `"บัตรแตะจ่าย"`.
 - Return complete `RecommendationVerdict` matching `src/contracts/types.ts`.
 
 ---

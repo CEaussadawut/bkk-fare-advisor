@@ -54,12 +54,12 @@ export function App() {
         <div className="advisor-brand">
           <h1>
             {locale === "th"
-              ? "เทียบสิทธิรถไฟฟ้า 17–45 บาท vs 40 บาทตลอดวัน"
+              ? "เทียบค่ารถไฟฟ้า 17–45 บาท vs 40 บาทตลอดวัน"
               : "Bangkok Rail Subsidy Advisor: 17–45฿ vs 40฿/Day"}
           </h1>
           <p>
             {locale === "th"
-              ? `เปิดลงทะเบียนเป๋าตัง ${POLICY_2570.registrationOpenLabelTh} · ใช้สิทธิ ${POLICY_2570.effectivePeriodLabelTh}`
+              ? `เช็กเส้นทางประจำก่อนกดรับสิทธิบนแอปฯ เป๋าตัง (เริ่ม ${POLICY_2570.registrationOpenLabelTh})`
               : `Pao Tang registration opens ${POLICY_2570.registrationOpenLabelEn} · Active ${POLICY_2570.effectivePeriodLabelEn}`}
           </p>
         </div>
@@ -70,7 +70,7 @@ export function App() {
             className="advisor-btn"
             onClick={() => setFaqOpen(true)}
           >
-            {locale === "th" ? "กติกาและคำถามที่พบบ่อย" : "Policy & FAQ"}
+            {locale === "th" ? "กติกา & คำถามยอดฮิต" : "Policy & FAQ"}
           </button>
           <button
             type="button"
@@ -78,7 +78,7 @@ export function App() {
             onClick={() => setLocale(locale === "th" ? "en" : "th")}
             aria-label={locale === "th" ? "Switch to English" : "สลับเป็นภาษาไทย"}
           >
-            {locale === "th" ? "TH / EN" : "EN / ไทย"}
+            {locale === "th" ? "EN" : "ภาษาไทย"}
           </button>
         </div>
       </header>

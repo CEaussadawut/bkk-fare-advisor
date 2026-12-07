@@ -33,28 +33,28 @@ Implements `AdvisorMapProps` from `src/contracts/types.ts`:
   - When `activeRoute` is present, dim non-route lines slightly (`opacity: 0.28`) so the active journey pops vividly, draw animated/glowing route leg paths, highlight transfer walks with dashed connectors, and show clear **ต้นทาง (Start)** / **ปลายทาง (End)** pin badges.
 - **17 Official Interchanges Overlay**:
   - Render distinctive interchange ring markers on the 17 official interchange stations (`network.transfers.filter(t => t.isOfficial17Interchange)`).
-  - Clicking/tapping an interchange marker (or hovering) shows a compact, non-blocking info chip with the Thai/English station names, connecting lines, walk time (minutes), and the **30-min transfer rule** badge!
+  - Clicking/tapping an interchange marker (or hovering) shows a compact, non-blocking info chip with the Thai station name first (English secondary), connecting line names, and plain Thai guidance: `"จุดเปลี่ยนสายฟรีค่าแรกเข้า — แตะเปลี่ยนสายภายใน 30 นาที (เดินประมาณ X นาที)"`.
 - **Policy Zone Highlight (`highlightedZone`)**:
-  - `"all"` / `"cap_17_45"`: show all 8 participating color groups at full clarity with a subtle badge `"ครอบคลุมทั้ง 8 สาย (17–45 บาท)"`.
-  - `"flat_40_day"`: spotlight **สายสีม่วง (Purple)** and **สายสีแดง (Dark/Light Red)** at 100% strength and dim the other 6 color groups (`opacity: 0.22`) so Thai commuters immediately see how small the 40฿/day zone is!
-- **Schematic ↔ Geographic Morph Toggle**:
-  - Smoothly interpolate station/edge coordinates (`requestAnimationFrame` ~350ms, respecting `prefers-reduced-motion: reduce`) when `layoutMode` switches between `"schematic"` (ผังแผนที่) and `"geographic"` (แผนที่จริง).
+  - `"all"` / `"cap_17_45"`: show all 8 participating color groups at full clarity with a simple 2-button toggle & badge `"ทั้ง 8 สาย (17–45฿)"`.
+  - `"flat_40_day"`: spotlight **สายสีม่วง (Purple)** and **สายสีแดง (Dark/Light Red)** at 100% strength and dim the other 6 color groups (`opacity: 0.22`) with badge `"เฉพาะม่วง–แดง (40฿/วัน)"` so Thai commuters immediately see how small the 40฿/day zone is!
+- **Familiar Transit Diagram (No Technical Projection Toggle)**:
+  - **Do NOT render a Schematic ↔ Geographic toggle button in the visible map UI** so everyday Thai commuters only see the clean, familiar BTS/MRT-style transit diagram they already recognize on station walls! (Keep `layoutMode` in `AdvisorMapProps` and `buildLayouts` for contract compatibility, defaulting cleanly to `"schematic"`).
 - **Mobile Touch & Desktop Pan/Zoom**:
   - Pointer-event drag pan + wheel zoom + pinch-to-zoom (two-pointer gesture) scoped cleanly inside the `.map-viewport` container (`touch-action: none` ONLY on the SVG map viewport, NEVER on the page!).
-  - Accessible toolbar controls: `+` Zoom In, `−` Zoom Out, `รีเซ็ต / Fit`, and Schematic/Geographic toggle button, all with ≥44px coarse touch targets.
+  - Ultra-simple toolbar controls: `+`, `−`, and `ดูทั้งแผนผัง` (reset/fit), all with ≥44px coarse touch targets — zero technical words.
 - **Interactive Station Picking**:
-  - When `pickTarget` is `"origin"` or `"destination"`, show a prominent banner over the map (`"แตะสถานีบนแผนที่เพื่อเลือกต้นทาง/ปลายทาง"`) and highlight hoverable stations; clicking any station calls `onPickStation(station.id)`.
-  - Even when `pickTarget` is null, tapping a station displays a lightweight floating station card (name, lines, "ตั้งเป็นต้นทาง" / "ตั้งเป็นปลายทาง" buttons if `onPickStation` is provided).
+  - When `pickTarget` is `"origin"` or `"destination"`, show a prominent banner over the map (`"แตะสถานีบนแผนผังเพื่อเลือกต้นทาง/ปลายทาง"`) and highlight hoverable stations; clicking any station calls `onPickStation(station.id)`.
+  - Even when `pickTarget` is null, tapping a station displays a lightweight floating station card showing the **Thai station name prominently first** (station code tiny/muted), line pills, and `"ตั้งเป็นต้นทาง"` / `"ตั้งเป็นปลายทาง"` buttons if `onPickStation` is provided.
 
 ### 3. `StationCombobox` (`src/components/map/StationCombobox.tsx`)
 Implements `StationComboboxProps` from `src/contracts/types.ts`:
 - Accessible combobox (`role="combobox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, `role="listbox"`, `role="option"`) supporting keyboard `ArrowDown` / `ArrowUp` / `Enter` / `Escape`.
-- Displays selected station with its official line color badge(s) and code (e.g. `PP02 · ตลาดบางใหญ่`).
+- Displays selected station with **Thai station name first** and official line color pill(s) (keep station code like `PP02` tiny & muted as optional helper text, e.g. `ตลาดบางใหญ่ · สายสีม่วง`).
 - Clicking/focusing opens a searchable dropdown with:
-  - Popular station quick-pick chips when input is empty.
-  - Instant filtering across Thai name, English name, and station code (`N9`, `BL14`, `RN10`, etc.).
+  - Popular station quick-pick chips when input is empty (using Thai names!).
+  - Instant filtering across Thai name, English name, and station code (`N9`, `BL14`, `RN10`, etc. still work seamlessly when typed).
   - Line color pills next to every result.
-  - Optional `"จิ้มจากแผนที่"` / `"Pick on map"` button triggering `onRequestMapPick()` (highlighting active state when `isPickingOnMap === true`).
+  - Optional `"จิ้มบนแผนผัง"` / `"Pick on map"` button triggering `onRequestMapPick()` (highlighting active state when `isPickingOnMap === true`).
 
 ### 4. Exports & Styling
 - Export `AdvisorMap` and `StationCombobox` from `src/components/map/index.tsx`.

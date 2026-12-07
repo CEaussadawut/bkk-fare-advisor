@@ -22,7 +22,7 @@ export function PolicyChecklist() {
   return (
     <section className="advisor-card" aria-label={locale === "th" ? "เช็กลิสต์ก่อนลงทะเบียนเป๋าตัง" : "Pao Tang Checklist"}>
       <p style={{ margin: 0 }}>
-        {locale === "th" ? "เช็กลิสต์ EMV และ 17 จุดเชื่อมต่อ (Worker 3)" : "EMV & 17-interchange checklist (Worker 3)"}
+        {locale === "th" ? "เช็กบัตรแตะจ่ายและจุดเชื่อมต่อก่อนลงทะเบียนเป๋าตัง" : "Check your contactless card & interchanges before registering"}
       </p>
     </section>
   );

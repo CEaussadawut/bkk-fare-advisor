@@ -24,11 +24,11 @@ Do NOT edit `src/contracts/**`, `src/data/network.json`, `src/App.tsx`, `package
 
 ### 2. LINE / Social Text Summary Formatter (`src/share/shareText.ts`)
 - Export `buildShareSummaryText(profile: CommuterProfile, verdict: RecommendationVerdict, network: NetworkData, locale: Locale): string`.
-- Format a concise, punchy, emoji-friendly Thai summary (and English when `locale === "en"`) designed for **LINE / Facebook / X**:
+- Default to friendly everyday Thai (`locale = "th"`) with zero technical jargon:
   - Header: `"🚇 ผลเทียบสิทธิรถไฟฟ้า 2570 (เป๋าตัง)"`
-  - Commute route(s): Thai station names looked up from `network.stations`, round-trip & days/week.
+  - Commute route(s): Thai station names only (no cluttering codes), round-trip & days/week.
   - Verdict: recommended scheme + monthly & yearly savings vs normal fare and vs runner-up.
-  - Cashflow note: upfront EMV vs T+3 cashback.
+  - Cashflow note: `"แตะจ่ายด้วยบัตรก่อน แล้วเป๋าตังโอนส่วนต่างคืนใน 3 วันทำการ"` (never write `"T+3"` or `"G-Wallet"`).
   - Reminder: `"ลงทะเบียนเป๋าตังเริ่ม 15 ธ.ค. 2569 (เปลี่ยนสิทธิได้ 1 ครั้ง/ปี)"`.
 
 ### 3. Zero-Dependency Canvas Summary Card Generator (`src/share/cardRenderer.ts`)
@@ -38,25 +38,25 @@ Do NOT edit `src/contracts/**`, `src/data/network.json`, `src/App.tsx`, `package
   - `"landscape"`: `1200 × 630` (ideal for Facebook/X link card & presentation).
 - Design cleanly using HTML5 Canvas 2D API (no external dependencies!):
   - Clean daylight gradient header (`#0F766E` teal to `#115E59`) with Thai title `"เทียบสิทธิรถไฟฟ้า 2570 · เป๋าตัง"`.
-  - Route summary pills showing station names and participating line color dots from `network`.
+  - Route summary pills showing Thai station names and participating line color dots from `network`.
   - Big Verdict Callout Box highlighting the winning scheme (`17–45 บาท 8 สาย` in royal blue or `40 บาทตลอดวัน ม่วง/แดง` in purple or `อัตราปกติ`) + bold savings number (`ประหยัดปีละ X บาท`).
   - Visual 3-row cost comparison bars (`17–45 บาท` vs `40 บาท/วัน` vs `ราคาปกติ`) with exact THB/month values.
-  - Cashback T+3 note & EMV readiness badge.
+  - Plain-Thai cashback note (`"โอนคืนเป๋าตังใน 3 วันทำการ"`) & card readiness badge (`"ใช้บัตรแตะจ่าย"`).
   - Footer with registration date (`15 ธ.ค. 2569`) and disclaimer.
 - Handle JSDOM / headless test environments gracefully if `canvas.getContext("2d")` returns `null`.
 
 ### 4. Share UI Components (`src/components/share/`)
 Export `ShareBar` and `ShareCardModal` from `src/components/share/index.tsx` (with CSS in `src/components/share/share.css`):
-- **`ShareBar`** (`ShareBarProps`):
-  - **คัดลอกลิงก์เส้นทาง (Copy Link)**: copies `buildShareUrl(...)` to clipboard and shows accessible `aria-live="polite"` confirmation toast (`"คัดลอกลิงก์แล้ว"`).
-  - **คัดลอกสรุปส่ง LINE (Copy LINE Summary)**: copies `buildShareSummaryText(...)` to clipboard.
-  - **สร้างการ์ดรูปภาพ (Preview & Download Card)**: calls `onOpenCardModal()`.
-  - If `navigator.share` is available, show a **แชร์ด่วน (Native Share)** button as well.
+- **`ShareBar`** (`ShareBarProps`) — keep it super clean and approachable for general people:
+  - **สร้างรูปสรุปส่ง LINE / เฟซบุ๊ก** (primary button): calls `onOpenCardModal()`.
+  - **คัดลอกลิงก์** (secondary button): copies `buildShareUrl(...)` to clipboard and shows accessible `aria-live="polite"` confirmation toast (`"คัดลอกลิงก์แล้ว"`).
+  - **คัดลอกข้อความสรุป** (subtle button): copies `buildShareSummaryText(...)` to clipboard.
+  - If `navigator.share` is available, show a **แชร์ด่วน** button as well.
 - **`ShareCardModal`** (`ShareModalProps`):
   - Native `<dialog>` (`showModal()` when `open === true`, Esc & backdrop light-dismiss + visible Close button, `overscroll-behavior: contain`, NO `role="dialog"` or `aria-modal`).
-  - Toggle between **แนวตั้ง 1080×1350 (LINE/IG)** and **แนวนอน 1200×630 (FB/X)**.
+  - Toggle between **รูปแนวตั้ง (ส่ง LINE / IG)** and **รูปแนวนอน (ส่ง Facebook / X)**.
   - Live `<canvas>` preview scaled responsively via CSS `aspect-ratio` and `max-width: 100%`.
-  - **บันทึกรูป PNG (Download PNG)** button + **แชร์รูป (Share Image)** via `navigator.share({ files })` when supported by browser.
+  - **บันทึกรูปภาพ** button + **ส่งรูปให้เพื่อน** via `navigator.share({ files })` when supported by browser.
 
 ### 5. Public PWA Assets & Deploy Kit (`public/` & `deploy/`)
 - `public/favicon.svg` & `public/icon-192.svg` & `public/icon-512.svg`: clean, crisp vector Bangkok transit + THB badge icons.
