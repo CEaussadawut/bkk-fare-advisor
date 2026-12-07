@@ -34,6 +34,10 @@ const th = {
   // ---- Planner
   plannerAria: "ตั้งค่าการเดินทาง",
   plannerTitle: "เลือกเส้นทางเดินทางประจำของคุณ",
+  stepStations: "เลือกสถานีต้นทาง – ปลายทาง",
+  stepHabits: "ความถี่ ประเภทผู้โดยสาร และบัตรที่ใช้",
+  reset: "เริ่มใหม่",
+  resetAria: "เริ่มใหม่ — ล้างค่าที่ตั้งไว้ทั้งหมด",
   origin: "สถานีต้นทาง",
   destination: "สถานีปลายทาง",
   swap: "สลับต้นทาง-ปลายทาง",
@@ -58,14 +62,17 @@ const th = {
   tripName: (n: number) => `เส้นทางที่ ${n}`,
   breakOver30: "แวะทำธุระระหว่างเปลี่ยนสายเกิน 30 นาที",
   routeChoiceTitle: "เลือกวิธีเดินทาง",
-  routeFastest: "เร็วที่สุด",
+  routeFastest: "เส้นทางเร็วสุด",
   routeFewest: "ต่อรถน้อยสุด",
   routeCheapest: "ค่าโดยสารปกติต่ำสุด",
   routeMinutes: (m: number) => `${Math.round(m)} นาที`,
   routeBaht: (b: number) => `${formatThb(b)} บาท`,
+  routeChipMeta: (m: number, b: number) => `${Math.round(m)} นาที · ปกติ ${formatThb(b)} บาท`,
+  routeSwitchAria: (trip: string) => `เลือกวิธีเดินทางสำหรับ${trip}`,
 
   // ---- Verdict
   verdictAria: "สรุปคำแนะนำสิทธิ",
+  stepResult: "ผลลัพธ์: สิทธิไหนคุ้มกับคุณที่สุด",
   headlineCap: "แนะนำให้เลือก: สิทธิ 17–45 บาท",
   headlineFlat: "แนะนำให้เลือก: 40 บาทตลอดวัน",
   headlineKeep: "แนะนำ: ใช้สิทธิเดิมคุ้มกว่า",
@@ -90,7 +97,7 @@ const th = {
   schemeNormal: "ราคาปกติ",
   schemeCap: "สิทธิ 17–45 บาท",
   schemeFlat: "40 บาท/วัน",
-  recommendedTag: "แนะนำ",
+  recommendedTag: "คุ้มที่สุด",
   notEligible: "ใช้ไม่ได้กับเส้นทางนี้",
   baht: "บาท",
   tripsSummaryTitle: "เดินทางอย่างไรบ้าง (ทีละช่วง)",
@@ -105,14 +112,28 @@ const th = {
   checksTitle: "ข้อควรรู้สำหรับเส้นทางนี้",
 
   // ---- Checklist
-  checklistAria: "เช็กลิสต์ก่อนลงทะเบียนเป๋าตัง",
-  checklistTitle: "เตรียมตัวก่อนกดลงทะเบียน",
+  checklistTitle: "วิธีรับสิทธิบนแอปฯ เป๋าตัง 4 ขั้นตอน",
+  checklistIntro: "ติ๊กเมื่อทำแล้ว — เราจำไว้ให้ในเครื่องนี้",
   checklistItems: [
-    "มีบัตรเครดิต/เดบิต หรือบัตรแมงมุม/MRT แบบแตะจ่าย (มีรูปคลื่น) และผูกในเป๋าตังแล้ว",
-    "จุดเปลี่ยนสายอยู่ใน 17 จุดเชื่อมต่อที่กำหนด (ระบบเช็กให้อัตโนมัติ!)",
-    "แตะเปลี่ยนสายภายใน 30 นาที และเดินทางรวมไม่เกิน 3 ชั่วโมง",
-    "เผื่อเงินในบัตรไว้จ่ายราคาเต็มหน้าประตูก่อน แล้วรอรับส่วนต่างคืนเข้าเป๋าตังภายใน 3 วันทำการ",
-  ] as readonly string[],
+    {
+      title: "เช็กบัตรแตะจ่ายในกระเป๋า (เครดิต/เดบิตมีรูปคลื่น หรือบัตรแมงมุม/MRT แตะจ่าย)",
+      detail: "บัตร Rabbit รุ่นเดิมและเงินสดใช้รับเงินคืนไม่ได้",
+    },
+    {
+      title: "กดลงทะเบียนเลือก 1 สิทธิในแอปฯ เป๋าตัง (เริ่ม 15 ธ.ค. 2569 — ไม่ต้องรีบวันแรก)",
+      detail: "1 บัตรประชาชนเลือกได้ 1 สิทธิ และเปลี่ยนได้ 1 ครั้ง/ปี",
+    },
+    {
+      title: "ใช้บัตรใบเดิมแตะเข้า–ออก และเปลี่ยนสายภายใน 30 นาที ณ 17 จุดเชื่อมต่อ",
+      detail: "เดินทางรวมไม่เกิน 3 ชั่วโมง — จุดเปลี่ยนสายของคุณ เราเช็กให้แล้วในผลลัพธ์",
+    },
+    {
+      title: "จ่ายเต็มหน้าประตูก่อน แล้วรอรับส่วนต่างคืนเข้าเป๋าตังภายใน 3 วันทำการ",
+      detail: "เผื่อเงินในบัตรไว้สำหรับจ่ายราคาเต็มก่อน",
+    },
+  ] as readonly { title: string; detail: string }[],
+  checklistProgress: (done: number, total: number) =>
+    done >= total ? `พร้อมแล้ว! ครบทั้ง ${total} ขั้นตอน` : `ทำแล้ว ${done} จาก ${total} ขั้นตอน`,
   checklistCardNotReady: "บัตรที่เลือกไว้ตอนนี้ยังใช้สิทธิคืนเงินไม่ได้ — เปลี่ยนบัตรในช่องด้านบนก่อนนะ",
 
   // ---- FAQ
@@ -176,6 +197,10 @@ const en: Strings = {
 
   plannerAria: "Trip planner",
   plannerTitle: "Your daily commute",
+  stepStations: "Pick your start and end stations",
+  stepHabits: "How often, who rides, and which card",
+  reset: "Start over",
+  resetAria: "Start over — clear everything you set",
   origin: "From station",
   destination: "To station",
   swap: "Swap from / to",
@@ -200,13 +225,16 @@ const en: Strings = {
   tripName: (n) => `Route ${n}`,
   breakOver30: "I run errands for more than 30 minutes while changing lines",
   routeChoiceTitle: "Choose how to travel",
-  routeFastest: "Fastest",
+  routeFastest: "Fastest route",
   routeFewest: "Fewest changes",
   routeCheapest: "Lowest regular fare",
   routeMinutes: (m) => `${Math.round(m)} min`,
   routeBaht: (b) => `${formatThb(b)} THB`,
+  routeChipMeta: (m, b) => `${Math.round(m)} min · regular ${formatThb(b)} THB`,
+  routeSwitchAria: (trip) => `Choose how to travel for ${trip}`,
 
   verdictAria: "Recommendation",
+  stepResult: "Result: the best option for you",
   headlineCap: "We recommend: the 17–45 baht scheme",
   headlineFlat: "We recommend: 40 baht all day",
   headlineKeep: "We recommend: keep your current concession",
@@ -232,7 +260,7 @@ const en: Strings = {
   schemeNormal: "Regular fare",
   schemeCap: "17–45 baht scheme",
   schemeFlat: "40 baht/day",
-  recommendedTag: "Best",
+  recommendedTag: "Best value",
   notEligible: "Not usable for this route",
   baht: "THB",
   tripsSummaryTitle: "Your journey, step by step",
@@ -247,14 +275,28 @@ const en: Strings = {
     "One National ID gets one scheme, and you can switch once per year, e.g. if you move home or change jobs.",
   checksTitle: "Good to know for this route",
 
-  checklistAria: "Pao Tang readiness checklist",
-  checklistTitle: "Get ready before you register",
+  checklistTitle: "Get the discount in the Pao Tang app: 4 steps",
+  checklistIntro: "Tick each step when done — we remember it on this device",
   checklistItems: [
-    "I have a credit/debit card or a Mangmoom/MRT contactless card (with the wave symbol) linked in Pao Tang",
-    "My transfer stations are among the 17 official interchanges (we check this for you!)",
-    "I tap in for the next line within 30 minutes and the whole trip is under 3 hours",
-    "I keep enough balance to pay the full fare at the gate, then wait for the refund in Pao Tang within 3 business days",
+    {
+      title: "Check your wallet for a tap-to-pay card (credit/debit with the wave symbol, or a Mangmoom/MRT contactless card)",
+      detail: "Old Rabbit cards and cash can't get the refund",
+    },
+    {
+      title: "Register and pick 1 scheme in the Pao Tang app (opens Dec 15, 2026 — no need to rush on day one)",
+      detail: "One National ID gets one scheme, switchable once per year",
+    },
+    {
+      title: "Tap in and out with the same card, and change lines within 30 minutes at the 17 interchanges",
+      detail: "Keep the whole trip under 3 hours — we already checked your transfer stations in the result",
+    },
+    {
+      title: "Pay the full fare at the gate first, then get the difference back in Pao Tang within 3 business days",
+      detail: "Keep enough balance on your card to pay the full fare first",
+    },
   ],
+  checklistProgress: (done, total) =>
+    done >= total ? `All set! All ${total} steps done` : `${done} of ${total} steps done`,
   checklistCardNotReady:
     "The card you picked can't get the refund yet — change it in the planner above first.",
 
