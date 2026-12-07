@@ -288,6 +288,7 @@ export function evaluateProfile(
   const savingsNormalMonthly = bestS.savingsVsNormalMonthlyThb;
   const text = verdictText({
     best, second, confidence, passengerType, schemes, savingsNormalMonthly, gapMonthly, emvReady,
+    primary: primaryTrip(trips), flatCap,
   });
 
   const ruleChecks = dedupeByCode([
@@ -325,6 +326,157 @@ interface TextInput {
   savingsNormalMonthly: number;
   gapMonthly: number;
   emvReady: boolean;
+  /** The trip that drives most of the weekly spend; the break-even note talks about it. */
+  primary: TripEval | null;
+  flatCap: number;
+}
+
+/** The routed trip with the largest weekly normal-fare spend. */
+function primaryTrip(trips: TripEval[]): TripEval | null {
+  let best: TripEval | null = null;
+  let bestSpend = -1;
+  for (const t of trips) {
+    if (!t.route || t.route.legs.length === 0) continue;
+    const spend = t.rides * t.days * t.costs.normal;
+    if (spend > bestSpend) { best = t; bestSpend = spend; }
+  }
+  return best;
+}
+
+const MAX_RIDES_PER_DAY = 10;
+
+/**
+ * Smallest number of one-way rides per day on this trip at which the 40 (30) THB day pass
+ * becomes strictly cheaper than `perRide` (the 17–45 fare or the normal fare). Rides on other
+ * lines cost the same under both, so only the Purple/Red part matters. `null` = never (within
+ * a realistic 10 rides a day).
+ */
+export function flatBreakevenRides(
+  costs: { purpleRed: number; extra: number },
+  perRide: number,
+  flatCap: number,
+): number | null {
+  if (costs.purpleRed <= 0) return null;
+  for (let k = 1; k <= MAX_RIDES_PER_DAY; k++) {
+    if (Math.min(k * costs.purpleRed, flatCap) + k * costs.extra < k * perRide) return k;
+  }
+  return null;
+}
+
+interface BreakevenNote {
+  breakevenNoteTh: string;
+  breakevenNoteEn: string;
+}
+
+/**
+ * Concrete, personal break-even note. The choice between the day pass and the 17–45 benefit
+ * depends on rides per day (the day pass is per day; days per week only scale the gap), so the
+ * note states the exact rides/day threshold for the commuter's own trip plus the yearly Baht gap.
+ */
+function breakevenNote(i: TextInput): BreakevenNote {
+  const { best, schemes, primary: t, flatCap } = i;
+  if (!t || !t.route) {
+    return {
+      breakevenNoteTh: "เลือกสถานีต้นทางและปลายทางก่อน แล้วจะบอกได้ว่าต้องนั่งกี่เที่ยวต่อวันสิทธิถึงจะคุ้ม",
+      breakevenNoteEn: "Pick your stations first to see how many rides a day make a benefit pay off.",
+    };
+  }
+  const c = t.costs;
+  const rides = t.rides;
+  const prDaily = rides * c.purpleRed;
+  const extraDaily = rides * c.extra;
+  const yearGap = (a: SchemeId, b: SchemeId) => schemes[a].yearlyThb - schemes[b].yearlyThb;
+  const kVsCap = flatBreakevenRides(c, c.cap, flatCap);
+  const kVsNormal = flatBreakevenRides(c, c.normal, flatCap);
+
+  // Only mention a discount when it actually changed the price shown.
+  const discounted = (personal: number, adult: number) => personal !== adult;
+  const discTh = (on: boolean) => (on ? " (หลังหักส่วนลดของคุณแล้ว)" : "");
+  const discEn = (on: boolean) => (on ? " (after your discount)" : "");
+  const prDisc = discounted(c.purpleRed, t.route.flat40DayPurpleRedNormalOneWayThb);
+  const allDisc = discounted(c.normal, t.route.normalFareOneWayThb);
+
+  const nowTh = `ตอนนี้คุณนั่ง ${rides} เที่ยวต่อวัน`;
+  const nowEn = `you ride ${rides} time${rides > 1 ? "s" : ""} a day now`;
+  const fromRidesTh = (k: number) => (k === 1 ? "แค่นั่งเที่ยวเดียวต่อวัน" : `นั่งตั้งแต่ ${k} เที่ยวต่อวันขึ้นไป`);
+  const fromRidesEn = (k: number) => (k === 1 ? "Even a single ride a day" : `Riding ${k} times a day`);
+
+  if (best === "flat_40_day") {
+    const gap = yearGap("cap_17_45", "flat_40_day");
+    let th = `สายสีม่วง/สายสีแดงของคุณปกติวันละ ${baht(prDaily)} บาท${discTh(prDisc)} แต่ถ้าเหมาจ่ายจะจ่ายแค่ ${baht(flatCap)} บาท`;
+    let en = `Your Purple/Red rides normally cost ${baht(prDaily)} THB a day${discEn(prDisc)}, but the day pass is just ${baht(flatCap)} THB.`;
+    if (kVsCap !== null) {
+      th += ` ${fromRidesTh(kVsCap)}ก็ถูกกว่าสิทธิ 17–45 บาทแล้ว (${nowTh})`;
+      en += ` ${fromRidesEn(kVsCap)} already beats the 17–45 THB benefit (${nowEn}).`;
+    }
+    if (gap > 0) {
+      th += ` ทั้งปีถูกกว่าสิทธิ 17–45 บาทประมาณ ${baht(gap)} บาท`;
+      en += ` Over a year that is about ${baht(gap)} THB less than the 17–45 THB benefit.`;
+    }
+    if (extraDaily > 0) {
+      th += ` (ช่วงที่นั่งสายอื่นวันละ ${baht(extraDaily)} บาท ยังต้องจ่ายตามปกติ)`;
+      en += ` (The ${baht(extraDaily)} THB a day on other lines is still charged as usual.)`;
+    }
+    return { breakevenNoteTh: th, breakevenNoteEn: en };
+  }
+
+  if (best === "cap_17_45") {
+    if (schemes.flat_40_day.eligible) {
+      // Why the per-trip cap beats the day pass, e.g. Purple + Blue commuters.
+      const parts: [string, string][] = [];
+      if (extraDaily > 0) {
+        parts.push([
+          `ทริปของคุณมีช่วงนอกสายสีม่วง/สายสีแดงวันละ ${baht(extraDaily)} บาทที่เหมาจ่ายไม่ช่วยลด แต่สิทธิ 17–45 บาทคิดรวมทั้งทริปไม่เกิน 45 บาทต่อเที่ยว`,
+          `Your trip has ${baht(extraDaily)} THB a day outside Purple/Red that the day pass does not cover, while the 17–45 THB benefit caps the whole trip at 45 THB.`,
+        ]);
+      } else {
+        parts.push([
+          "สิทธิ 17–45 บาทคิดไม่เกิน 45 บาทต่อเที่ยว ซึ่งถูกกว่าเหมาจ่ายสำหรับการเดินทางของคุณ",
+          "The 17–45 THB benefit caps each trip at 45 THB, which is cheaper than the day pass for your travel.",
+        ]);
+      }
+      if (kVsCap !== null && kVsCap > rides) {
+        parts.push([
+          `เหมาจ่าย ${baht(flatCap)} บาทจะถูกกว่าก็ต่อเมื่อนั่งตั้งแต่ ${kVsCap} เที่ยวต่อวัน (${nowTh})`,
+          `The ${baht(flatCap)} THB day pass would only win from ${kVsCap} rides a day (${nowEn}).`,
+        ]);
+      }
+      const gap = yearGap("flat_40_day", "cap_17_45");
+      if (gap > 0) {
+        parts.push([
+          `ทั้งปีถูกกว่าเหมาจ่ายประมาณ ${baht(gap)} บาท`,
+          `Over a year it is about ${baht(gap)} THB cheaper than the day pass.`,
+        ]);
+      }
+      return {
+        breakevenNoteTh: parts.map((p) => p[0]).join(" "),
+        breakevenNoteEn: parts.map((p) => p[1]).join(" "),
+      };
+    }
+    // No Purple/Red: compare with paying normally. Every travel day saves, so the break-even
+    // point is a single day a week.
+    const perRideSave = c.normal - c.cap;
+    let th = `ปกติเที่ยวละ ${baht(c.normal)} บาท${discTh(allDisc)} ใช้สิทธิแล้วจ่ายจริง ${baht(c.cap)} บาท`;
+    let en = `Normally ${baht(c.normal)} THB per ride${discEn(allDisc)}; with the benefit you pay ${baht(c.cap)} THB.`;
+    const oneDayYear = Math.round(rides * perRideSave * POLICY_2570.weeksPerYear);
+    if (perRideSave > 0) {
+      th += ` ลดเที่ยวละ ${baht(perRideSave)} บาท แค่เดินทางสัปดาห์ละ 1 วันก็ประหยัดได้ปีละประมาณ ${baht(oneDayYear)} บาท`;
+      en += ` That is ${baht(perRideSave)} THB off every ride — even 1 day a week saves about ${baht(oneDayYear)} THB a year.`;
+    }
+    return { breakevenNoteTh: th, breakevenNoteEn: en };
+  }
+
+  // Normal fare is already the cheapest (ties prefer not registering).
+  let th = `ค่าโดยสารของคุณเที่ยวละ ${baht(c.normal)} บาท${discTh(allDisc)} ยังไม่ถึง 45 บาท สิทธิ 17–45 บาทจึงยังไม่ช่วยลด`;
+  let en = `Your fare is ${baht(c.normal)} THB per ride${discEn(allDisc)}, under 45 THB, so the 17–45 THB benefit does not lower it yet.`;
+  if (kVsNormal !== null) {
+    th += ` ส่วนเหมาจ่าย ${baht(flatCap)} บาทจะเริ่มคุ้มเมื่อนั่งสายสีม่วง/สายสีแดงตั้งแต่ ${kVsNormal} เที่ยวต่อวัน (${nowTh})`;
+    en += ` The ${baht(flatCap)} THB day pass starts to pay off from ${kVsNormal} Purple/Red rides a day (${nowEn}).`;
+  } else if (c.purpleRed <= 0) {
+    th += " จะเริ่มคุ้มเมื่อเที่ยวหนึ่งแพงเกิน 45 บาท หรือต้องต่อรถข้ามสาย";
+    en += " It starts to pay off once a ride costs more than 45 THB or you change between lines.";
+  }
+  return { breakevenNoteTh: th, breakevenNoteEn: en };
 }
 
 function verdictText(i: TextInput) {
@@ -371,20 +523,7 @@ function verdictText(i: TextInput) {
       (second !== "normal" && gap > 0 ? ` That is also about ${baht(gap)} THB per month cheaper than ${rName.en}.` : "");
   }
 
-  let breakevenNoteTh: string;
-  let breakevenNoteEn: string;
-  const ptsDay = schemes.flat_40_day.dailyAvgThb;
-  if (best === "flat_40_day") {
-    breakevenNoteTh = `เหมาจ่ายคุ้มเมื่อค่าโดยสารปกติของสายสีม่วง/สายสีแดงรวมกันเกิน ${baht(dailyFlatCap(i.passengerType))} บาทต่อวัน (ตอนนี้ของคุณเฉลี่ยวันละประมาณ ${baht(schemes.normal.dailyAvgThb)} บาท) ถ้าต้องต่อสายอื่นบ่อย ลองเทียบกับสิทธิ 17–45 บาท`;
-    breakevenNoteEn = `The daily flat fare pays off once Purple/Red fares exceed ${baht(dailyFlatCap(i.passengerType))} THB a day (you average about ${baht(schemes.normal.dailyAvgThb)} THB). If you often change to other lines, compare it with the 17–45 THB benefit.`;
-  } else if (best === "cap_17_45") {
-    breakevenNoteTh = `สิทธิ 17–45 บาทคุ้มเมื่อเดินทางไกลหรือต่อหลายสาย เพราะจ่ายไม่เกิน 45 บาทต่อเที่ยว ถ้านั่งสายสีม่วง/สายสีแดงอย่างเดียวหลายเที่ยวต่อวัน เหมาจ่าย 40 บาทอาจถูกกว่า (ตอนนี้เหมาจ่ายเฉลี่ยวันละประมาณ ${baht(ptsDay)} บาท)`;
-    breakevenNoteEn = `The 17–45 THB benefit pays off on long or multi-line trips (max 45 THB per trip). If you ride only Purple/Red several times a day, the 40 THB daily fare may be cheaper (it averages about ${baht(ptsDay)} THB a day for you).`;
-  } else {
-    breakevenNoteTh = "ถ้าเดินทางไกลขึ้น หรือต่อหลายสายมากขึ้น สิทธิ 17–45 บาทจะเริ่มคุ้ม ลองเพิ่มเที่ยวหรือเปลี่ยนสถานีเพื่อเทียบดู";
-    breakevenNoteEn = "If you travel further or change lines more, the 17–45 THB benefit starts to pay off. Try other stations to compare.";
-  }
-
+  const { breakevenNoteTh, breakevenNoteEn } = breakevenNote(i);
   return { headlineTh, headlineEn, reasonTh, reasonEn, breakevenNoteTh, breakevenNoteEn };
 }
 

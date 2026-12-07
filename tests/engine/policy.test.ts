@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PRESET_PROFILES } from "../../src/contracts/defaults";
 import type { CommuterProfile, RuleCheckItem, TripPattern } from "../../src/contracts/types";
 import { NETWORK, evaluateProfile, evaluateRoute, findRoutes } from "../../src/engine";
+import { baht } from "../../src/engine/copy";
+import { flatBreakevenRides } from "../../src/engine/policy";
 
 const trip = (over: Partial<TripPattern> & Pick<TripPattern, "originId" | "destinationId">): TripPattern => ({
   id: over.id ?? "t1", roundTrip: true, daysPerWeek: 5, ...over,
@@ -181,6 +183,87 @@ describe("multi-trip weekly schedule", () => {
   });
 });
 
+describe("flatBreakevenRides", () => {
+  it("a 42 THB Purple ride beats the 45 cap after a single ride (42 > 40)", () => {
+    expect(flatBreakevenRides({ purpleRed: 42, extra: 0 }, 42, 40)).toBe(1);
+  });
+
+  it("a 14 THB ride needs 3 rides a day before the 40 THB pass pays off", () => {
+    expect(flatBreakevenRides({ purpleRed: 14, extra: 0 }, 14, 40)).toBe(3);
+  });
+
+  it("Purple 42 + Blue 29 (45 with the cap) needs 3 rides: 40 + 3x29 = 127 < 3x45 = 135", () => {
+    expect(flatBreakevenRides({ purpleRed: 42, extra: 29 }, 45, 40)).toBe(3);
+    expect(flatBreakevenRides({ purpleRed: 42, extra: 29 }, 45, 30)).toBe(2);
+  });
+
+  it("never pays off without Purple/Red, or when the outside part is too big", () => {
+    expect(flatBreakevenRides({ purpleRed: 0, extra: 40 }, 40, 40)).toBeNull();
+    expect(flatBreakevenRides({ purpleRed: 14, extra: 44 }, 45, 40)).toBeNull();
+  });
+});
+
+describe("personal break-even note", () => {
+  const presetById = (id: string) => PRESET_PROFILES.find((p) => p.id === id)!.profile;
+
+  it("pure Purple: states the daily fare, the single-ride threshold and the yearly gap", () => {
+    const v = evaluateProfile(presetById("nonthaburi-purple"));
+    const gap = v.schemes.cap_17_45.yearlyThb - v.schemes.flat_40_day.yearlyThb;
+    expect(gap).toBe(11440);
+    expect(v.breakevenNoteTh).toContain("วันละ 84 บาท");
+    expect(v.breakevenNoteTh).toContain("40 บาท");
+    expect(v.breakevenNoteTh).toContain("แค่นั่งเที่ยวเดียวต่อวัน");
+    expect(v.breakevenNoteTh).toContain(`${baht(gap)} บาท`);
+    expect(v.breakevenNoteEn).toContain(`${baht(gap)} THB`);
+  });
+
+  it("mixed Purple + Blue: explains the uncovered Blue part and when the day pass would win", () => {
+    const v = evaluateProfile(presetById("mixed-purple-blue"));
+    expect(v.recommendedScheme).toBe("cap_17_45");
+    const gap = v.schemes.flat_40_day.yearlyThb - v.schemes.cap_17_45.yearlyThb;
+    expect(gap).toBe(2080);
+    expect(v.breakevenNoteTh).toContain("นอกสายสีม่วง/สายสีแดงวันละ 58 บาท");
+    expect(v.breakevenNoteTh).toContain("ตั้งแต่ 3 เที่ยวต่อวัน");
+    expect(v.breakevenNoteTh).toContain("ตอนนี้คุณนั่ง 2 เที่ยวต่อวัน");
+    expect(v.breakevenNoteTh).toContain(`ถูกกว่าเหมาจ่ายประมาณ ${baht(gap)} บาท`);
+  });
+
+  it("BTS only: states the per-ride saving and that even 1 day a week pays off", () => {
+    const v = evaluateProfile(presetById("suburb-bts-office"));
+    expect(v.breakevenNoteTh).toContain("ปกติเที่ยวละ 65 บาท");
+    expect(v.breakevenNoteTh).toContain("จ่ายจริง 45 บาท");
+    expect(v.breakevenNoteTh).toContain("ลดเที่ยวละ 20 บาท");
+    expect(v.breakevenNoteTh).toContain(`ปีละประมาณ ${baht(2 * 20 * 52)} บาท`);
+    expect(v.breakevenNoteEn).toContain("even 1 day a week");
+  });
+
+  it("senior on a short Purple ride: the day pass needs 3 rides a day", () => {
+    const v = evaluateProfile(profile([trip({ originId: "PP02", destinationId: "PP08" })], "senior"));
+    expect(v.recommendedScheme).toBe("normal");
+    expect(v.breakevenNoteTh).toContain("เที่ยวละ 14 บาท (หลังหักส่วนลดของคุณแล้ว)");
+    expect(v.breakevenNoteTh).toContain("ตั้งแต่ 3 เที่ยวต่อวัน");
+  });
+
+  it("only mentions a discount when it changed the price", () => {
+    const student = evaluateProfile({ ...presetById("nonthaburi-purple"), passengerType: "student" });
+    expect(student.breakevenNoteTh).not.toContain("ส่วนลด");
+    expect(student.breakevenNoteTh).toContain("30 บาท");
+    const studentBts = evaluateProfile({ ...presetById("suburb-bts-office"), passengerType: "student" });
+    expect(studentBts.breakevenNoteTh).toContain("หลังหักส่วนลดของคุณแล้ว");
+  });
+
+  it("short BTS-only ride: explains when the 17–45 benefit would start to help", () => {
+    const v = evaluateProfile(profile([trip({ originId: "S7", destinationId: "S9" })]));
+    expect(v.recommendedScheme).toBe("normal");
+    expect(v.breakevenNoteTh).toContain("เที่ยวละ 20 บาท");
+    expect(v.breakevenNoteTh).toContain("แพงเกิน 45 บาท");
+  });
+
+  it("asks for stations when there is nothing to compare yet", () => {
+    expect(evaluateProfile(profile([])).breakevenNoteTh).toContain("เลือกสถานี");
+  });
+});
+
 describe("everyday Thai copy", () => {
   const banned = /BTSC|BEM\b|EBM|NBM|SRTET|AERA1|PAID_MULTI|T\+3|G-Wallet|Clearing House|EMV Contactless|Dijkstra|Schematic/;
 
@@ -197,6 +280,17 @@ describe("everyday Thai copy", () => {
           ].join("\n");
           expect(th).not.toMatch(banned);
         }
+      }
+    }
+  });
+
+  it("break-even notes stay jargon-free in both languages for custom trips too", () => {
+    const pairs = [["PK30", "E4"], ["N8", "S2"], ["PP02", "PP08"], ["S7", "S9"], ["PP02", "BL22"]];
+    for (const [o, d] of pairs) {
+      for (const pt of ["general", "student", "senior"] as const) {
+        const v = evaluateProfile(profile([trip({ originId: o, destinationId: d })], pt));
+        expect(`${v.breakevenNoteTh}\n${v.breakevenNoteEn}`).not.toMatch(banned);
+        expect(v.breakevenNoteTh).toMatch(/\d/); // always a concrete number
       }
     }
   });
