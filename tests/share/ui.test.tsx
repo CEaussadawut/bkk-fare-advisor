@@ -8,6 +8,8 @@ const writeText = vi.fn().mockResolvedValue(undefined);
 
 beforeEach(() => {
   writeText.mockClear();
+  // jsdom has no canvas: behave like a browser without 2D support (and skip its console warning).
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
   // jsdom lacks <dialog> methods
   HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
@@ -18,7 +20,10 @@ beforeEach(() => {
     this.dispatchEvent(new Event("close"));
   };
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe("ShareBar", () => {
   it("copies link and announces it", async () => {
