@@ -302,10 +302,11 @@ export interface AdvisorMapProps {
   selectedOriginId: string | null;
   selectedDestinationId: string | null;
   highlightedZone: HighlightedZone;
+  onHighlightedZoneChange?: (zone: HighlightedZone) => void;
   layoutMode: LayoutMode;
   onLayoutModeChange?: (mode: LayoutMode) => void;
   pickTarget?: "origin" | "destination" | null;
-  onPickStation?: (stationId: string) => void;
+  onPickStation?: (stationId: string, field?: "origin" | "destination") => void;
   locale: Locale;
 }
 

@@ -365,8 +365,8 @@ function verdictText(i: TextInput) {
     reasonEn = `About ${baht(bestS.monthlyThb)} THB per month, equal to or cheaper than the other benefits, so no registration is needed.`;
   } else {
     const normalM = schemes.normal.monthlyThb;
-    reasonTh = `จ่ายปกติเดือนละประมาณ ${baht(normalM)} บาท ถ้าใช้${sName.th}จะเหลือประมาณ ${baht(bestS.monthlyThb)} บาท` +
-      (second !== "normal" && gap > 0 ? ` และถูกกว่า${rName.th}อีกประมาณ ${baht(gap)} บาทต่อเดือน` : "");
+    reasonTh = `จ่ายปกติเดือนละประมาณ ${baht(normalM)} บาท ถ้าใช้ ${sName.th} จะเหลือประมาณ ${baht(bestS.monthlyThb)} บาท` +
+      (second !== "normal" && gap > 0 ? ` และถูกกว่า ${rName.th} อีกประมาณ ${baht(gap)} บาทต่อเดือน` : "");
     reasonEn = `Normal fares cost about ${baht(normalM)} THB per month; with ${sName.en} about ${baht(bestS.monthlyThb)} THB.` +
       (second !== "normal" && gap > 0 ? ` That is also about ${baht(gap)} THB per month cheaper than ${rName.en}.` : "");
   }

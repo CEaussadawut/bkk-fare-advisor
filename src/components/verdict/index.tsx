@@ -325,7 +325,17 @@ export function PolicyFaqDialog({ open, onClose }: { open: boolean; onClose: () 
       }}
     >
       <div className="verdict-faq-body">
-        <h2>{s.faqTitle}</h2>
+        <div className="verdict-faq-head">
+          <h2>{s.faqTitle}</h2>
+          <button
+            type="button"
+            className="advisor-btn"
+            aria-label={s.faqClose}
+            onClick={() => ref.current?.close()}
+          >
+            ×
+          </button>
+        </div>
         <dl>
           {s.faq.map((item) => (
             <div key={item.q} className="verdict-faq-item">
@@ -354,7 +364,9 @@ export function PolicyFaqDialog({ open, onClose }: { open: boolean; onClose: () 
                   <tr key={`${f.operator}-${f.linesTh}`}>
                     <th scope="row">{locale === "th" ? f.linesTh : f.nameEn}</th>
                     <td>
-                      {f.minFareThb}–{f.maxFareThb} {s.baht}
+                      {f.minFareThb === f.maxFareThb
+                        ? `${f.minFareThb} ${s.baht}`
+                        : `${f.minFareThb}–${f.maxFareThb} ${s.baht}`}
                     </td>
                     <td>{locale === "th" ? f.noteTh : f.noteEn}</td>
                   </tr>

@@ -88,6 +88,7 @@ export function AdvisorMap({
   selectedOriginId,
   selectedDestinationId,
   highlightedZone,
+  onHighlightedZoneChange,
   layoutMode,
   pickTarget = null,
   onPickStation,
@@ -96,6 +97,10 @@ export function AdvisorMap({
   const t = T[locale === "th" ? "th" : "en"];
   const [zone, setZone] = useState<HighlightedZone>(highlightedZone);
   useEffect(() => setZone(highlightedZone), [highlightedZone]);
+  const changeZone = (next: HighlightedZone) => {
+    setZone(next);
+    onHighlightedZoneChange?.(next);
+  };
 
   const [tf, setTf] = useState<Transform>(IDENTITY);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -332,7 +337,7 @@ export function AdvisorMap({
             type="button"
             className="map-chip-btn"
             aria-pressed={zone !== "flat_40_day"}
-            onClick={() => setZone("all")}
+            onClick={() => changeZone("all")}
           >
             {t.zoneAll}
           </button>
@@ -340,7 +345,7 @@ export function AdvisorMap({
             type="button"
             className="map-chip-btn"
             aria-pressed={zone === "flat_40_day"}
-            onClick={() => setZone("flat_40_day")}
+            onClick={() => changeZone("flat_40_day")}
           >
             {t.zoneFlat}
           </button>
@@ -549,10 +554,24 @@ export function AdvisorMap({
             </div>
             {onPickStation ? (
               <div className="map-card-actions">
-                <button type="button" className="map-chip-btn" onClick={() => onPickStation(cardStation.id)}>
+                <button
+                  type="button"
+                  className="map-chip-btn"
+                  onClick={() => {
+                    onPickStation(cardStation.id, "origin");
+                    setSelectedId(null);
+                  }}
+                >
                   {t.setOrigin}
                 </button>
-                <button type="button" className="map-chip-btn" onClick={() => onPickStation(cardStation.id)}>
+                <button
+                  type="button"
+                  className="map-chip-btn"
+                  onClick={() => {
+                    onPickStation(cardStation.id, "destination");
+                    setSelectedId(null);
+                  }}
+                >
                   {t.setDest}
                 </button>
               </div>

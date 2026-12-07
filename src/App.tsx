@@ -14,10 +14,13 @@ export function App() {
   const profile = useAdvisorStore((s) => s.profile);
   const verdict = useAdvisorStore((s) => s.verdict);
   const highlightedZone = useAdvisorStore((s) => s.highlightedZone);
+  const setHighlightedZone = useAdvisorStore((s) => s.setHighlightedZone);
   const layoutMode = useAdvisorStore((s) => s.layoutMode);
   const setLayoutMode = useAdvisorStore((s) => s.setLayoutMode);
   const activeTripId = useAdvisorStore((s) => s.activeTripId);
+  const updateTrip = useAdvisorStore((s) => s.updateTrip);
   const mapPickTarget = useAdvisorStore((s) => s.mapPickTarget);
+  const setMapPickTarget = useAdvisorStore((s) => s.setMapPickTarget);
   const pickStationFromMap = useAdvisorStore((s) => s.pickStationFromMap);
   const faqOpen = useAdvisorStore((s) => s.faqOpen);
   const setFaqOpen = useAdvisorStore((s) => s.setFaqOpen);
@@ -107,10 +110,21 @@ export function App() {
               selectedOriginId={activeTrip?.originId ?? null}
               selectedDestinationId={activeTrip?.destinationId ?? null}
               highlightedZone={highlightedZone}
+              onHighlightedZoneChange={setHighlightedZone}
               layoutMode={layoutMode}
               onLayoutModeChange={setLayoutMode}
               pickTarget={mapPickTarget?.field ?? null}
-              onPickStation={pickStationFromMap}
+              onPickStation={(stationId, field) => {
+                if (field && activeTrip) {
+                  updateTrip(
+                    activeTrip.id,
+                    field === "origin" ? { originId: stationId } : { destinationId: stationId },
+                  );
+                  setMapPickTarget(null);
+                } else {
+                  pickStationFromMap(stationId);
+                }
+              }}
               locale={locale}
             />
           </div>

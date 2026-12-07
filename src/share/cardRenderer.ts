@@ -198,7 +198,7 @@ export function renderVerdictCardCanvas(canvas: HTMLCanvasElement, opts: CardOpt
   const maxV = Math.max(1, ...monthly);
   const rowH = portrait ? 78 : 52;
   const labelW = portrait ? 300 : 250;
-  const valueW = portrait ? 200 : 150;
+  const valueW = portrait ? 232 : 175;
   const barX = pad + labelW;
   const barMax = innerW - labelW - valueW;
   order.forEach((id, i) => {
