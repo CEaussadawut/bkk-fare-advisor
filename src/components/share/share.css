@@ -93,6 +93,101 @@
   aspect-ratio: 1200 / 630;
 }
 
+/* One-tap LINE share. Darker LINE-style green keeps white text at >= 4.5:1 contrast. */
+.advisor-btn.share-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #00813a;
+  border-color: #00813a;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.advisor-btn.share-line:hover {
+  background: #006b30;
+  border-color: #006b30;
+  color: #fff;
+}
+
+.share-line:focus-visible {
+  outline: 3px solid #06c755;
+  outline-offset: 2px;
+}
+
+.share-line__icon {
+  flex: none;
+}
+
+/* Plain-text preview of the message people will paste into LINE / Facebook. */
+.share-preview {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 0.75rem;
+  background: var(--bg-subtle, #f1f5f9);
+}
+
+.share-preview__summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-primary, #0f172a);
+}
+
+.share-preview__summary:focus-visible {
+  outline: 3px solid var(--brand-primary, #0f766e);
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+.share-preview__content {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0 0.9rem 0.9rem;
+}
+
+.share-preview__hint {
+  margin: 0;
+  font-size: var(--text-sm, 0.9rem);
+  color: var(--text-secondary, #475569);
+}
+
+.share-preview__text {
+  margin: 0;
+  max-height: 14rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 0.85rem;
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 0.5rem;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--text-sm, 0.9rem);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-primary, #0f172a);
+}
+
+.share-preview__copy {
+  justify-self: start;
+}
+
+@container (max-width: 420px) {
+  .share-modal__actions > *,
+  .share-modal__tabs > * {
+    flex: 1 1 100%;
+  }
+
+  .share-preview__copy {
+    justify-self: stretch;
+  }
+}
+
 @media (pointer: coarse) {
   .share-bar .share-btn,
   .share-modal .share-btn {

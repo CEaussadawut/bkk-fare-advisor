@@ -67,3 +67,10 @@ export function buildShareSummaryText(
   );
   return lines.join("\n");
 }
+
+export const LINE_SHARE_ENDPOINT = "https://social-plugins.line.me/lineit/share";
+
+/** LINE "share" link for a page URL (opens the LINE app on phones, LINE web on desktop). */
+export function buildLineShareUrl(shareUrl: string): string {
+  return LINE_SHARE_ENDPOINT + "?url=" + encodeURIComponent(shareUrl);
+}
